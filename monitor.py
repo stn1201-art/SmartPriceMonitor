@@ -4,7 +4,7 @@ from urllib.parse import urlparse
 ROOT=Path(__file__).parent
 PLATFORMS={'酷澎':'coupang.com','momo':'momoshop.com.tw','PChome':'pchome.com.tw','Costco':'costco.com.tw','iHerb':'iherb.com'}
 def request(url, data=None, headers=None):
-    req=urllib.request.Request(url,data=data,headers={'User-Agent':'SmartPriceMonitor/1.5',**(headers or {})})
+    req=urllib.request.Request(url,data=data,headers={'User-Agent':'SmartPriceMonitor/1.7',**(headers or {})})
     with urllib.request.urlopen(req,timeout=25) as r: return r.read().decode('utf-8')
 def costco_price(url):
     from playwright.sync_api import sync_playwright
@@ -82,16 +82,72 @@ def notify(message):
     if not token or not user: return False
     request('https://api.line.me/v2/bot/message/push',json.dumps({'to':user,'messages':[{'type':'text','text':message}]}).encode(),{'Authorization':'Bearer '+token,'Content-Type':'application/json'})
     return True
+SEARCH={'酷澎':'https://www.tw.coupang.com/np/search?q=','momo':'https://www.momoshop.com.tw/search/searchShop.jsp?keyword=','PChome':'https://24h.pchome.com.tw/search/?q=','Costco':'https://www.costco.com.tw/search?text=','iHerb':'https://tw.iherb.com/search?kw='}
+PATTERNS={'酷澎':r'/vp/products/\d+','momo':r'goodsCode=\d+','PChome':r'/prod/[^/?#]+','Costco':r'/p/\d+','iHerb':r'/pr/[^/]+/\d+'}
+def discover(query, platform):
+    from urllib.parse import quote, urljoin
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(headless=True)
+        try:
+            page=browser.new_page(locale='zh-TW')
+            response=page.goto(SEARCH[platform]+quote(query),wait_until='domcontentloaded',timeout=30000)
+            if response and response.status>=400: raise ValueError(f'HTTP {response.status}')
+            page.wait_for_timeout(3500)
+            for _ in range(3):
+                if page.locator('a[href]').count() > 0: page.mouse.wheel(0, 800)
+                page.wait_for_timeout(1000)
+            links=page.locator('a[href]').evaluate_all("els=>els.map(a=>({url:a.href,title:(a.innerText||a.getAttribute('aria-label')||a.querySelector('img')?.alt||'').trim()}))")
+            out=[]; seen=set(); domain=PLATFORMS[platform]
+            for a in links:
+                u=a['url']; host=urlparse(u).hostname or ''; m=re.search(PATTERNS[platform],u,re.I)
+                if urlparse(u).scheme!='https' or not (host==domain or host.endswith('.'+domain)) or not m or not a['title'] or m.group() in seen: continue
+                seen.add(m.group()); out.append({'url':u,'title':a['title'][:180]})
+                if len(out)>=12: break
+            return out
+        finally: browser.close()
+def cross(item,s,now):
+    offers=item.get('offers') or {};
+    if not isinstance(offers,dict): raise ValueError('跨平台 offers 必須為物件')
+    offers={k:v for k,v in offers.items() if k in PLATFORMS and isinstance(v,str) and v}; records=s.setdefault('platforms',{}); candidates=s.setdefault('candidates',{}); errors=s.setdefault('search_errors',{}); drops=[]; current={}
+    for platform in PLATFORMS:
+        r=records.setdefault(platform,{'history':[]}); url=offers.get(platform)
+        if not url:
+            if not candidates.get(platform):
+                try: candidates[platform]=discover(item['name']+' '+item.get('spec',''),platform); errors[platform]=None if candidates[platform] else '未找到候選（不代表未販售）'
+                except Exception as e: errors[platform]=str(e)[:300]
+            continue
+        if r.get('url')!=url: r.clear(); r.update(url=url,history=[])
+        try:
+            p=price(url,platform); h=r['history']; old=h[-1]['price'] if h else None; h.append({'time':now,'price':p}); r['history']=h[-1500:]; r['error']=None; current[platform]=p
+            if old is not None and p<old: drops.append((platform,old,p))
+        except Exception as e: r['error']=str(e)[:400]
+    s['current']=current; s['checked']=now
+    if len(current)>=2 and len(current)==len(offers):
+        for platform,old,p in drops:
+            if p==min(current.values()):
+                msg=f"{item['name']}｜{platform} 降價成為已確認平台最低價\nNT${old:g} → NT${p:g}（比較 {len(current)}/5 平台，不含未確認運費）\n{offers[platform]}"
+                s['events'].append({'time':now,'message':msg}); s['pending']=msg; break
 def run():
     config=json.loads((ROOT/'watchlist.json').read_text()); path=ROOT/'state.json'; state=json.loads(path.read_text()) if path.exists() else {}; now=datetime.datetime.now(datetime.timezone.utc).isoformat()
     for item in config:
         key=item['id']; s=state.setdefault(key,{'history':[],'events':[]}); s['checked']=now
-        try:
-            p=price(item['url'],item['platform']); h=s['history']; old=h[-1]['price'] if h else None; h.append({'time':now,'price':p}); s['history']=h[-1500:]; s['error']=None; print(f"{item['name']}: NT${p:g}, previous={old}", flush=True)
-            if old is not None and p < old:
-                msg=f"{item['name']}｜{item['platform']}\n現價 NT${p:g}，前次 NT${old:g}\n降價 NT${old-p:g}（{(old-p)/old*100:.2f}%）\n{item['url']}"
-                s['events'].append({'time':now,'message':msg}); s['pending']=msg
-        except Exception as e: s['error']=str(e); print(f"{item['name']}: {e}", flush=True)
+        if item.get('mode')=='cross' or isinstance(item.get('offers'),dict) or item.get('platform')=='跨平台':
+            try:
+                cross(item,s,now)
+                s['error']=None
+                print(f"{item['name']}: cross search={s.get('search_errors')}, prices={s.get('current')}",flush=True)
+            except Exception as e:
+                s['error']=str(e); s['current']={}
+                print(f"{item['name']}: cross error: {e}",flush=True)
+        else:
+            try:
+                if not item.get('url'): raise ValueError('單平台商品缺少網址；請確認清單 mode 與 offers 欄位')
+                p=price(item['url'],item['platform']); h=s['history']; old=h[-1]['price'] if h else None; h.append({'time':now,'price':p}); s['history']=h[-1500:]; s['error']=None; print(f"{item['name']}: NT${p:g}, previous={old}", flush=True)
+                if old is not None and p < old:
+                    msg=f"{item['name']}｜{item['platform']}\n現價 NT${p:g}，前次 NT${old:g}\n降價 NT${old-p:g}（{(old-p)/old*100:.2f}%）\n{item['url']}"
+                    s['events'].append({'time':now,'message':msg}); s['pending']=msg
+            except Exception as e: s['error']=str(e); print(f"{item['name']}: {e}", flush=True)
         if s.get('pending'):
             try:
                 if notify(s['pending']): s.pop('pending'); s['line_error']=None
