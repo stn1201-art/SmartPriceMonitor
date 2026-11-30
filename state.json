@@ -40,10 +40,14 @@
       {
         "time": "2026-11-30T16:45:47.258121+00:00",
         "price": 1085.0
+      },
+      {
+        "time": "2026-11-30T16:57:01.048994+00:00",
+        "price": 1085.0
       }
     ],
     "events": [],
-    "checked": "2026-11-30T16:45:47.258121+00:00",
+    "checked": "2026-11-30T16:57:01.048994+00:00",
     "error": null
   },
   "e82434da-6e63-468d-8acd-85f92d99ca2d": {
@@ -79,16 +83,20 @@
       {
         "time": "2026-11-30T16:45:47.258121+00:00",
         "price": 549.0
+      },
+      {
+        "time": "2026-11-30T16:57:01.048994+00:00",
+        "price": 549.0
       }
     ],
     "events": [],
-    "checked": "2026-11-30T16:45:47.258121+00:00",
+    "checked": "2026-11-30T16:57:01.048994+00:00",
     "error": null
   },
   "a942e4f5-c73e-4773-acc1-6f4a75335ae9": {
     "history": [],
     "events": [],
-    "checked": "2026-11-30T16:45:47.258121+00:00",
+    "checked": "2026-11-30T16:57:01.048994+00:00",
     "error": null,
     "platforms": {
       "酷澎": {
@@ -107,9 +115,34 @@
           {
             "time": "2026-11-30T16:45:47.258121+00:00",
             "price": 1580.0
+          },
+          {
+            "time": "2026-11-30T16:57:01.048994+00:00",
+            "price": 1580.0
           }
         ],
-        "error": null
+        "error": null,
+        "by_url": {
+          "https://24h.pchome.com.tw/prod/DAAG4E-A900GRKVX": {
+            "history": [
+              {
+                "time": "2026-11-30T16:42:19.202277+00:00",
+                "price": 1580.0
+              },
+              {
+                "time": "2026-11-30T16:45:47.258121+00:00",
+                "price": 1580.0
+              },
+              {
+                "time": "2026-11-30T16:57:01.048994+00:00",
+                "price": 1580.0
+              }
+            ],
+            "error": null
+          }
+        },
+        "success_count": 1,
+        "offer_count": 1
       },
       "Costco": {
         "url": "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999",
@@ -117,9 +150,30 @@
           {
             "time": "2026-11-30T16:45:47.258121+00:00",
             "price": 1085.0
+          },
+          {
+            "time": "2026-11-30T16:57:01.048994+00:00",
+            "price": 1085.0
           }
         ],
-        "error": null
+        "error": null,
+        "by_url": {
+          "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999": {
+            "history": [
+              {
+                "time": "2026-11-30T16:45:47.258121+00:00",
+                "price": 1085.0
+              },
+              {
+                "time": "2026-11-30T16:57:01.048994+00:00",
+                "price": 1085.0
+              }
+            ],
+            "error": null
+          }
+        },
+        "success_count": 1,
+        "offer_count": 1
       },
       "iHerb": {
         "history": []
@@ -197,6 +251,10 @@
     "current": {
       "PChome": 1580.0,
       "Costco": 1085.0
+    },
+    "winners": {
+      "PChome": "https://24h.pchome.com.tw/prod/DAAG4E-A900GRKVX",
+      "Costco": "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999"
     }
   }
 }
