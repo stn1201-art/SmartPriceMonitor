@@ -56,10 +56,14 @@
       {
         "time": "2026-11-30T17:16:40.601349+00:00",
         "price": 1085.0
+      },
+      {
+        "time": "2026-11-30T17:21:23.977546+00:00",
+        "price": 1085.0
       }
     ],
     "events": [],
-    "checked": "2026-11-30T17:16:40.601349+00:00",
+    "checked": "2026-11-30T17:21:23.977546+00:00",
     "error": null
   },
   "e82434da-6e63-468d-8acd-85f92d99ca2d": {
@@ -111,10 +115,14 @@
       {
         "time": "2026-11-30T17:16:40.601349+00:00",
         "price": 549.0
+      },
+      {
+        "time": "2026-11-30T17:21:23.977546+00:00",
+        "price": 549.0
       }
     ],
     "events": [],
-    "checked": "2026-11-30T17:16:40.601349+00:00",
+    "checked": "2026-11-30T17:21:23.977546+00:00",
     "error": null
   },
   "a942e4f5-c73e-4773-acc1-6f4a75335ae9": {
@@ -284,21 +292,63 @@
   "ec05d664-75b6-4dc2-a290-cefe38782b84": {
     "history": [],
     "events": [],
-    "checked": "2026-11-30T17:16:40.601349+00:00",
+    "checked": "2026-11-30T17:21:23.977546+00:00",
     "platforms": {
       "酷澎": {
-        "history": []
+        "history": [],
+        "by_url": {
+          "https://www.tw.coupang.com/products/Kirkland-Signature-%E4%B8%89%E5%B1%A4%E6%8A%BD%E5%8F%96%E5%BC%8F%E8%A1%9B%E7%94%9F%E7%B4%99-120%E6%8A%BD-24%E5%8C%85-756156339175440?itemId=756156339208206&vendorItemId=756156339077133&q=%E7%A7%91%E5%85%8B%E8%98%AD%20%E4%B8%89%E5%B1%A4%E6%8A%BD%E5%8F%96%E8%A1%9B%E7%94%9F%E7%B4%99%2072%E5%8C%85%20120%E6%8A%BD&searchId=299972124098110&sourceType=search&rank=2&itemsCount=60&searchRank=2&traceId=mx3j8p6l": {
+            "history": [],
+            "error": "HTTP Error 403: Forbidden"
+          }
+        },
+        "error": "HTTP Error 403: Forbidden",
+        "success_count": 0,
+        "offer_count": 1
       },
       "momo": {
-        "history": []
+        "history": [],
+        "by_url": {
+          "https://www.momoshop.com.tw/TP/TP0001342/goodsDetail/TP00013420000382": {
+            "history": [],
+            "error": "HTTP Error 403: Forbidden"
+          }
+        },
+        "error": "HTTP Error 403: Forbidden",
+        "success_count": 0,
+        "offer_count": 1
       },
       "PChome": {
-        "history": []
+        "history": [
+          {
+            "time": "2026-11-30T17:21:23.977546+00:00",
+            "price": 1580.0
+          }
+        ],
+        "by_url": {
+          "https://24h.pchome.com.tw/prod/DAAG4E-A900GRKVX": {
+            "history": [
+              {
+                "time": "2026-11-30T17:21:23.977546+00:00",
+                "price": 1580.0
+              }
+            ],
+            "error": null
+          }
+        },
+        "error": null,
+        "url": "https://24h.pchome.com.tw/prod/DAAG4E-A900GRKVX",
+        "success_count": 1,
+        "offer_count": 1
       },
       "Costco": {
         "history": [
           {
             "time": "2026-11-30T17:16:40.601349+00:00",
+            "price": 1085.0
+          },
+          {
+            "time": "2026-11-30T17:21:23.977546+00:00",
             "price": 1085.0
           }
         ],
@@ -307,6 +357,10 @@
             "history": [
               {
                 "time": "2026-11-30T17:16:40.601349+00:00",
+                "price": 1085.0
+              },
+              {
+                "time": "2026-11-30T17:21:23.977546+00:00",
                 "price": 1085.0
               }
             ],
@@ -432,11 +486,123 @@
       "iHerb": "HTTP 403"
     },
     "current": {
+      "PChome": 1580.0,
       "Costco": 1085.0
     },
     "winners": {
+      "PChome": "https://24h.pchome.com.tw/prod/DAAG4E-A900GRKVX",
       "Costco": "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999"
     },
+    "error": null
+  },
+  "f23529fe-237c-41b3-b6f4-4a951257f49b": {
+    "history": [],
+    "events": [],
+    "checked": "2026-11-30T17:21:23.977546+00:00",
+    "platforms": {
+      "酷澎": {
+        "history": []
+      },
+      "momo": {
+        "history": []
+      },
+      "PChome": {
+        "history": []
+      },
+      "Costco": {
+        "history": []
+      },
+      "iHerb": {
+        "history": []
+      }
+    },
+    "candidates": {
+      "PChome": [
+        {
+          "url": "https://24h.pchome.com.tw/prod/DEDG2J-A900BOG6B",
+          "title": "【南紡購物中心】 廚房烘焙高精度電子秤 多功能磅秤 料理秤 精準(0.1g-3kg) 珠寶 麵粉蛋糕\n(2)\n$359\n$699\n折價券\nP幣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/DQBKKH-B900IJLZI",
+          "title": "全勝 標準信封50入(信封/郵寄信封/70磅/台灣製造)\n(4)\n$39\n$50\nP幣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/DEAGC5-A900GOFUV",
+          "title": "滿499享98折\nAHOYE 兒童對講機 標準50米 ( 對講機 無線對講機)\n(1)\n$199\n$650\nP幣\n折扣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/DQBKKH-B900IJM0Y",
+          "title": "全勝 標準信封 500入(信封/郵寄信封/70磅/台灣製造)\n(3)\n$375\n$500\nP幣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/books/prod/DJBQ1C-D900FHLGB",
+          "title": "電子書\nKobo 雙重標準 (1)\n$105\n$105\nP幣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/books/prod/DJBQ20-D900GI7AK",
+          "title": "電子書\nKobo 雙重標準 (2)\n$105\n$105\nP幣"
+        }
+      ],
+      "Costco": [
+        {
+          "url": "https://www.costco.com.tw/Jewelry-Gold/22K-24k-Gold/22K-24K-Gold-Bracelets/24K-Gold-Bracelet-666-li/p/8523906",
+          "title": "24K黃金手鍊 碎碎金 666厘"
+        },
+        {
+          "url": "https://www.costco.com.tw/Jewelry-Gold/22K-24k-Gold/22K-24K-Gold-Bracelets/24K-Gold-Bracelet-385-li/p/142062",
+          "title": "24K黃金手鍊 385厘"
+        },
+        {
+          "url": "https://www.costco.com.tw/Jewelry-Gold/22K-24k-Gold/22K-24K-Gold-Bracelets/24K-Gold-Bracelet-142-li/p/135089",
+          "title": "24K黃金手鍊 約定 142厘"
+        },
+        {
+          "url": "https://www.costco.com.tw/Jewelry-Gold/22K-24k-Gold/Precious-Metal-Bullion-and-Gold-Bars/PAMP-Fortuna-Gold-Rectangular-Ingot-5-g/p/155641",
+          "title": "PAMP 財富女神 黃金條塊 999.9純金 5公克"
+        },
+        {
+          "url": "https://www.costco.com.tw/Jewelry-Gold/22K-24k-Gold/22K-24K-Gold-Bracelets/24K-Gold-Bracelet-126-li/p/144632",
+          "title": "24K黃金手鍊 126厘"
+        },
+        {
+          "url": "https://www.costco.com.tw/Jewelry-Gold/22K-24k-Gold/Precious-Metal-Bullion-and-Gold-Bars/PAMP-Fender-75th-Anniversary-Gold-Guitar-Pick-Coin-9999-Fine-Gold-5g/p/163768",
+          "title": "PAMP Fender 吉他75週年紀念黃金吉他撥片幣 999.9純金 5公克"
+        },
+        {
+          "url": "https://www.costco.com.tw/Jewelry-Gold/22K-24k-Gold/22K-24K-Gold-Bracelets/24K-Gold-Bracelet-235-li/p/146084",
+          "title": "24K黃金手鍊 235厘"
+        },
+        {
+          "url": "https://www.costco.com.tw/Jewelry-Gold/22K-24k-Gold/Precious-Metal-Bullion-and-Gold-Bars/PAMP-Lucky-Clover-Gold-Ingot-5-g/p/159852",
+          "title": "PAMP 幸運草 黃金條塊 999.9純金 5公克"
+        },
+        {
+          "url": "https://www.costco.com.tw/Jewelry-Gold/22K-24k-Gold/Precious-Metal-Bullion-and-Gold-Bars/PAMP-Coca-Cola-Polar-Bear-Gold-Ingot-5-g/p/159844",
+          "title": "PAMP 可口可樂北極熊 黃金條塊 999.9純金 5公克"
+        },
+        {
+          "url": "https://www.costco.com.tw/Furniture-Kitchen/Bedding/Mattress-Toppers/Serta-Mattress-76-cm-X-188-cm-X-2-Count/p/155555",
+          "title": "Serta 雙人標準床下墊 76公分 X 188公分 X 2床"
+        },
+        {
+          "url": "https://www.costco.com.tw/Furniture-Kitchen/Bedding/Mattress-Toppers/Serta-Mattress-91-cm-X-210-cm-X-2-Count/p/155557",
+          "title": "Serta 雙人特大標準床下墊 91公分 X 210公分 X 2床"
+        },
+        {
+          "url": "https://www.costco.com.tw/Furniture-Kitchen/Bedding/Mattress-Toppers/Serta-Mattress-91-cm-X-188-cm-X-2-Count/p/155556",
+          "title": "Serta 雙人加大標準床下墊 91公分 X 188公分 X 2床"
+        }
+      ]
+    },
+    "search_errors": {
+      "酷澎": "HTTP 403",
+      "momo": "HTTP 403",
+      "PChome": null,
+      "Costco": null,
+      "iHerb": "HTTP 403"
+    },
+    "current": {},
+    "winners": {},
     "error": null
   }
 }
