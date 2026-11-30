@@ -55,11 +55,35 @@ def costco_price(url):
         finally:
             browser.close()
 
+def browser_product_html(url, platform):
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(headless=True)
+        try:
+            page = browser.new_page(locale='zh-TW')
+            response = page.goto(url, wait_until='domcontentloaded', timeout=45000)
+            if response and response.status >= 400:
+                raise ValueError(f'{platform} HTTP {response.status}')
+            domain = PLATFORMS[platform]
+            host = urlparse(page.url).hostname or ''
+            if not (host == domain or host.endswith('.'+domain)):
+                raise ValueError('商品頁重新導向至其他網站')
+            if urlparse(page.url).path.rstrip('/') != urlparse(url).path.rstrip('/'):
+                raise ValueError('商品頁路徑改變，無法確認商品')
+            page.wait_for_timeout(3500)
+            print(f'{platform}: HTTP={response.status if response else None}; title={page.title()!r}', flush=True)
+            return page.content()
+        finally:
+            browser.close()
+
 def price(url, platform):
     host=urlparse(url).hostname or ''; domain=PLATFORMS[platform]
     if urlparse(url).scheme!='https' or not (host==domain or host.endswith('.'+domain)): raise ValueError('網址與平台不符')
     if platform == "Costco": return costco_price(url)
-    page=request(url)
+    if platform in {"酷澎", "momo", "iHerb"}:
+        page=browser_product_html(url, platform)
+    else:
+        page=request(url)
     def walk(x):
         if isinstance(x,list):
             for y in x: yield from walk(y)
@@ -102,187 +126,3 @@ def discover(query, platform):
             out=[]; seen=set(); domain=PLATFORMS[platform]
             for a in links:
                 u=a['url']; host=urlparse(u).hostname or ''; m=re.search(PATTERNS[platform],u,re.I)
-                if urlparse(u).scheme!='https' or not (host==domain or host.endswith('.'+domain)) or not m or not a['title'] or m.group() in seen: continue
-                seen.add(m.group()); out.append({'url':u,'title':a['title'][:180]})
-                if len(out)>=12: break
-            return out
-        finally: browser.close()
-def fallback_discover(query, platform):
-    # Optional official Brave Search API; no attempt to bypass retailer access controls.
-    from urllib.parse import quote
-    key=os.getenv('BRAVE_SEARCH_KEY')
-    if not key: return []
-    data=json.loads(request('https://api.search.brave.com/res/v1/web/search?q='+quote('site:'+PLATFORMS[platform]+' '+query),headers={'X-Subscription-Token':key,'Accept':'application/json'}))
-    out=[]
-    for row in data.get('web',{}).get('results',[]):
-        u=row.get('url',''); host=urlparse(u).hostname or ''; domain=PLATFORMS[platform]
-        if urlparse(u).scheme=='https' and (host==domain or host.endswith('.'+domain)) and re.search(PATTERNS[platform],u,re.I):
-            out.append({'url':u,'title':row.get('title','')})
-    return out[:12]
-
-# V1.11: search discovery only; search snippets are never confirmed prices.
-SERP_LIMIT = 200
-SERP_PLATFORMS = {'酷澎', 'momo', 'iHerb'}
-
-def serp_discover(query, platform, budget, checkpoint):
-    from urllib.parse import urlencode
-    key = os.getenv('SERPAPI_KEY')
-    if not key: return []
-    if budget['attempts'] >= SERP_LIMIT:
-        raise ValueError('SerpApi 本月本程式額度已達 200 次')
-    budget['attempts'] += 1
-    checkpoint()
-    params = {'engine':'google', 'q':'site:'+PLATFORMS[platform]+' '+query,
-              'gl':'tw', 'hl':'zh-tw', 'api_key':key}
-    try:
-        data = json.loads(request('https://serpapi.com/search.json?'+urlencode(params)))
-    except HTTPError as e:
-        raise ValueError(f'SerpApi HTTP {e.code}（請檢查額度或金鑰）') from None
-    except Exception as e:
-        raise ValueError(f'SerpApi 請求失敗：{type(e).__name__}') from None
-    if data.get('error'):
-        err=str(data['error']).lower()
-        reason=next((label for words,label in [(('api key','api_key','unauthorized'),'金鑰或授權'),(('limit','quota','credits','searches left'),'額度限制'),(('parameter','invalid engine'),'參數錯誤')] if any(w in err for w in words)), '未知錯誤')
-        raise ValueError('SerpApi 回傳錯誤：'+reason+'（請查看控制台）')
-    out=[]; seen=set(); domain=PLATFORMS[platform]
-    for row in data.get('organic_results', []):
-        u=row.get('link',''); host=urlparse(u).hostname or ''
-        m=re.search(PATTERNS[platform],u,re.I)
-        if urlparse(u).scheme=='https' and (host==domain or host.endswith('.'+domain)) and m and m.group() not in seen:
-            seen.add(m.group()); out.append({'url':u,'title':row.get('title','')[:180]})
-    return out[:12]
-
-def search_queries(item):
-    name = item['name'].strip()
-    spec = item.get('spec', '').strip()
-    full = (name + ' ' + spec).strip()
-    short = re.sub(r'[，、,｜]+', ' ', name)
-    return list(dict.fromkeys(q for q in (full, short) if q))
-
-def exact_match(item, title):
-    # Conservative automatic rule for the known Kirkland tissue family.
-    # Other products require manually confirmed URLs until rules are defined.
-    import unicodedata
-    def norm(x):
-        return re.sub(r'\s+', '', unicodedata.normalize('NFKC', x).lower()).replace('科克蘭','kirkland').replace('抽取式','抽取')
-    name=norm(item['name']); spec=norm(item.get('spec','')); t=norm(title)
-    if not all(x in name for x in ('kirkland','三層','抽取衛生紙')): return False
-    if spec not in ('72包','72入','72包120抽','120抽72包'): return False
-    if not all(x in t for x in ('kirkland','三層','抽取衛生紙')): return False
-    if not re.search(r'120(?:抽|張)',t): return False
-    if not re.search(r'(?<!\d)72(?:包|入)(?!\d)',t): return False
-    if re.search(r'(?:24|48)(?:包|入)|任選|混搭|二手|空盒',t): return False
-    return True
-
-def blocked_until(record, now):
-    try:
-        return datetime.datetime.fromisoformat(record['retry_after']) > datetime.datetime.fromisoformat(now)
-    except (KeyError, TypeError, ValueError):
-        return False
-
-def record_failure(record, exc, now):
-    record['error'] = str(exc)[:400]
-    if (isinstance(exc, HTTPError) and exc.code in (403, 429)) or re.search(r'HTTP (403|429)\b', str(exc)):
-        record['retry_after'] = (datetime.datetime.fromisoformat(now) + datetime.timedelta(hours=24)).isoformat()
-
-def cross(item,s,now,budget,checkpoint):
-    offers=item.get('offers') or {}
-    if not isinstance(offers,dict): raise ValueError('跨平台 offers 必須為物件')
-    records=s.setdefault('platforms',{}); candidates=s.setdefault('candidates',{}); errors=s.setdefault('search_errors',{}); current={}; drops=[]; winners={}; effective={}
-    for platform in PLATFORMS:
-        r=records.setdefault(platform,{'history':[]}); raw=offers.get(platform,[])
-        urls=list(dict.fromkeys(u for u in ([raw] if isinstance(raw,str) else raw if isinstance(raw,list) else []) if isinstance(u,str) and u))[:8]
-        if not urls:
-            queries=search_queries(item); query=queries[0]
-            attempts=s.setdefault('search_attempts',{})
-            previous=attempts.get(platform,{})
-            due=True
-            if previous.get('query')==query:
-                try:
-                    due=(datetime.datetime.fromisoformat(now)-datetime.datetime.fromisoformat(previous['time'])).total_seconds()>=86400
-                except (ValueError, KeyError, TypeError): pass
-            if previous.get('version') != '1.11' or previous.get('query')!=query:
-                due=True
-                candidates.pop(platform,None)
-            if due:
-                attempts[platform]={'query':query,'time':now,'version':'1.11'}
-                try: candidates[platform]=discover(query,platform); errors[platform]=None if candidates[platform] else '未找到候選（不代表未販售）'
-                except Exception as e: errors[platform]=str(e)[:300]
-                if not candidates.get(platform) and platform in SERP_PLATFORMS:
-                    try:
-                        found=[]
-                        for variant in queries:
-                            found=serp_discover(variant,platform,budget,checkpoint)
-                            if found: break
-                        if found: candidates[platform]=found; errors[platform]=None
-                    except Exception as e: errors[platform]=(str(errors.get(platform))+'；'+str(e))[:300]
-                if not candidates.get(platform):
-                    try:
-                        found=fallback_discover(query,platform)
-                        if found: candidates[platform]=found; errors[platform]=None
-                    except Exception as e: errors[platform]=(str(errors.get(platform))+'；Brave 備援失敗')[:300]
-            urls=[c['url'] for c in candidates.get(platform,[]) if exact_match(item,c.get('title',''))][:3]
-            r['suggested']=urls
-            if not urls:
-                r['success_count']=0; r['offer_count']=0
-                r['error']='沒有可安全自動比對的商品；請確認候選網址'
-                continue
-        effective[platform]=urls
-        by=r.setdefault('by_url',{}); values={}; failed=[]
-        for url in urls:
-            rec=by.setdefault(url,{'history':list(r.get('history',[])) if r.get('url')==url else []})
-            if blocked_until(rec,now):
-                failed.append(rec.get('error') or '暫停查價'); continue
-            try:
-                p=price(url,platform); h=rec['history']; old=h[-1]['price'] if h else None
-                h.append({'time':now,'price':p}); rec['history']=h[-1500:]; rec['error']=None; rec.pop('retry_after',None); values[url]=p
-                if old is not None and p<old: drops.append((platform,url,old,p))
-            except Exception as e: record_failure(rec,e,now); failed.append(rec['error'])
-        r['error']='；'.join(failed)[:400] if failed else None
-        if values:
-            url=min(values,key=values.get); p=values[url]; current[platform]=p; winners[platform]=url
-            r['url']=url; r['history']=by[url]['history']
-        r['success_count']=len(values); r['offer_count']=len(urls)
-    s.setdefault('last_known',{}).update({k:{'price':v,'url':winners[k],'time':now} for k,v in current.items()})
-    s['current']=current; s['winners']=winners; s['checked']=now
-    if len(current)>=2:
-        for platform,url,old,p in drops:
-            if p==min(current.values()):
-                msg=f"{item['name']}｜{platform} 降價至本次成功查價最低價\nNT${old:g} → NT${p:g}（比較 {len(current)}/5 平台，不含未知運費）\n{url}"
-                s['events'].append({'time':now,'message':msg}); s['pending']=msg; break
-def run():
-    config=json.loads((ROOT/'watchlist.json').read_text()); path=ROOT/'state.json'; state=json.loads(path.read_text()) if path.exists() else {}; now=datetime.datetime.now(datetime.timezone.utc).isoformat()
-    # Shared across all watched products; persisted in the existing state.json.
-    month=now[:7]
-    budget=state.setdefault('__serpapi_budget__',{})
-    if budget.get('month')!=month: budget.update(month=month,attempts=0)
-    def checkpoint():
-        tmp=path.with_suffix('.tmp')
-        tmp.write_text(json.dumps(state,ensure_ascii=False,indent=2))
-        tmp.replace(path)
-    for item in config:
-        key=item['id']; s=state.setdefault(key,{'history':[],'events':[]}); s['checked']=now
-        if item.get('mode')=='cross' or isinstance(item.get('offers'),dict) or item.get('platform')=='跨平台':
-            try:
-                cross(item,s,now,budget,checkpoint)
-                s['error']=None
-                print(f"{item['name']}: cross search={s.get('search_errors')}, prices={s.get('current')}",flush=True)
-            except Exception as e:
-                s['error']=str(e); s['current']={}
-                print(f"{item['name']}: cross error: {e}",flush=True)
-        else:
-            try:
-                if not item.get('url'): raise ValueError('單平台商品缺少網址；請確認清單 mode 與 offers 欄位')
-                if blocked_until(s,now): raise ValueError('暫停查價：平台拒絕存取，24小時後重試')
-                p=price(item['url'],item['platform']); h=s['history']; old=h[-1]['price'] if h else None; h.append({'time':now,'price':p}); s['history']=h[-1500:]; s['error']=None; print(f"{item['name']}: NT${p:g}, previous={old}", flush=True)
-                if old is not None and p < old:
-                    msg=f"{item['name']}｜{item['platform']}\n現價 NT${p:g}，前次 NT${old:g}\n降價 NT${old-p:g}（{(old-p)/old*100:.2f}%）\n{item['url']}"
-                    s['events'].append({'time':now,'message':msg}); s['pending']=msg
-            except Exception as e: record_failure(s,e,now); print(f"{item['name']}: {e}", flush=True)
-        if s.get('pending'):
-            try:
-                if notify(s['pending']): s.pop('pending'); s['line_error']=None
-                else: s['line_error']='尚未設定 LINE 憑證'
-            except Exception as e: s['line_error']=str(e)
-    checkpoint()
-if __name__=='__main__': run()
