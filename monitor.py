@@ -4,11 +4,14 @@ from urllib.parse import urlparse
 ROOT=Path(__file__).parent
 PLATFORMS={'酷澎':'coupang.com','momo':'momoshop.com.tw','PChome':'pchome.com.tw','Costco':'costco.com.tw','iHerb':'iherb.com'}
 def request(url, data=None, headers=None):
-    req=urllib.request.Request(url,data=data,headers={'User-Agent':'SmartPriceMonitor/1.1',**(headers or {})})
+    req=urllib.request.Request(url,data=data,headers={'User-Agent':'SmartPriceMonitor/1.5',**(headers or {})})
     with urllib.request.urlopen(req,timeout=25) as r: return r.read().decode('utf-8')
 def costco_price(url):
     from playwright.sync_api import sync_playwright
-    selector = 'sip-product-price-panel .price.product-detail .product-price-amount sip-format-price .notranslate'
+    scope = 'sip-product-price-panel .price.product-detail'
+    promo = scope + ' .price-after-discount span.you-pay-value'
+    regular = scope + ' .price-original .product-price-amount sip-format-price .notranslate'
+    promo_block = scope + ' .price-with-discount'
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True)
         try:
@@ -28,7 +31,9 @@ def costco_price(url):
             stable = 0
             raw_values = []
             while time.monotonic() < deadline:
-                locator = page.locator(selector).filter(visible=True)
+                discounted = page.locator(promo).filter(visible=True)
+                has_promo = discounted.count() > 0 or page.locator(promo_block).filter(visible=True).count() > 0
+                locator = discounted if has_promo else page.locator(regular).filter(visible=True)
                 raw_values = locator.all_inner_texts()
                 values = set()
                 for raw in raw_values:
@@ -44,7 +49,7 @@ def costco_price(url):
                     return current
                 page.wait_for_timeout(1000)
             broad = page.locator('sip-product-price-panel .product-price-amount sip-format-price .notranslate').filter(visible=True).all_inner_texts()
-            print(f'Costco diagnostics: HTTP={response.status if response else None}; title={page.title()!r}; detail={raw_values!r}; all={broad!r}', flush=True)
+            print(f'Costco diagnostics: HTTP={response.status if response else None}; title={page.title()!r}; detail={raw_values!r}; promo={page.locator(promo).all_inner_texts()!r}; all={broad!r}', flush=True)
             raise ValueError(f'Costco 無法確認唯一商品售價；主商品候選={str(raw_values)[:300]}；全部候選={str(broad)[:300]}')
         finally:
             browser.close()
