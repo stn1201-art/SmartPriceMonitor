@@ -5,7 +5,7 @@ from urllib.error import HTTPError
 ROOT=Path(__file__).parent
 PLATFORMS={'酷澎':'tw.coupang.com','momo':'momoshop.com.tw','PChome':'pchome.com.tw','Costco':'costco.com.tw','iHerb':'iherb.com'}
 def request(url, data=None, headers=None):
-    req=urllib.request.Request(url,data=data,headers={'User-Agent':'SmartPriceMonitor/1.10',**(headers or {})})
+    req=urllib.request.Request(url,data=data,headers={'User-Agent':'SmartPriceMonitor/1.11',**(headers or {})})
     with urllib.request.urlopen(req,timeout=25) as r: return r.read().decode('utf-8')
 def costco_price(url):
     from playwright.sync_api import sync_playwright
@@ -84,7 +84,7 @@ def notify(message):
     request('https://api.line.me/v2/bot/message/push',json.dumps({'to':user,'messages':[{'type':'text','text':message}]}).encode(),{'Authorization':'Bearer '+token,'Content-Type':'application/json'})
     return True
 SEARCH={'酷澎':'https://www.tw.coupang.com/search?component=&q=','momo':'https://www.momoshop.com.tw/search/searchShop.jsp?keyword=','PChome':'https://24h.pchome.com.tw/search/?q=','Costco':'https://www.costco.com.tw/search?text=','iHerb':'https://tw.iherb.com/search?kw='}
-PATTERNS={'酷澎':r'/vp/products/\d+','momo':r'goodsCode=\d+','PChome':r'/prod/[^/?#]+','Costco':r'/p/\d+','iHerb':r'/pr/[^/]+/\d+'}
+PATTERNS={'酷澎':r'/(?:vp/)?products/(?:[^/?#]+-)?\d+','momo':r'(?:goodsCode=\d+|/goodsDetail/TP\d+)','PChome':r'/prod/[^/?#]+','Costco':r'/p/\d+','iHerb':r'/pr/[^/]+/\d+'}
 def discover(query, platform):
     from urllib.parse import quote, urljoin
     from playwright.sync_api import sync_playwright
@@ -120,7 +120,7 @@ def fallback_discover(query, platform):
             out.append({'url':u,'title':row.get('title','')})
     return out[:12]
 
-# V1.10: search discovery only; search snippets are never confirmed prices.
+# V1.11: search discovery only; search snippets are never confirmed prices.
 SERP_LIMIT = 200
 SERP_PLATFORMS = {'酷澎', 'momo', 'iHerb'}
 
@@ -141,7 +141,9 @@ def serp_discover(query, platform, budget, checkpoint):
     except Exception as e:
         raise ValueError(f'SerpApi 請求失敗：{type(e).__name__}') from None
     if data.get('error'):
-        raise ValueError('SerpApi 回傳錯誤（請查看帳戶控制台；不輸出可能含金鑰的原文）')
+        err=str(data['error']).lower()
+        reason=next((label for words,label in [(('api key','api_key','unauthorized'),'金鑰或授權'),(('limit','quota','credits','searches left'),'額度限制'),(('parameter','invalid engine'),'參數錯誤')] if any(w in err for w in words)), '未知錯誤')
+        raise ValueError('SerpApi 回傳錯誤：'+reason+'（請查看控制台）')
     out=[]; seen=set(); domain=PLATFORMS[platform]
     for row in data.get('organic_results', []):
         u=row.get('link',''); host=urlparse(u).hostname or ''
@@ -156,6 +158,21 @@ def search_queries(item):
     full = (name + ' ' + spec).strip()
     short = re.sub(r'[，、,｜]+', ' ', name)
     return list(dict.fromkeys(q for q in (full, short) if q))
+
+def exact_match(item, title):
+    # Conservative automatic rule for the known Kirkland tissue family.
+    # Other products require manually confirmed URLs until rules are defined.
+    import unicodedata
+    def norm(x):
+        return re.sub(r'\s+', '', unicodedata.normalize('NFKC', x).lower()).replace('科克蘭','kirkland').replace('抽取式','抽取')
+    name=norm(item['name']); spec=norm(item.get('spec','')); t=norm(title)
+    if not all(x in name for x in ('kirkland','三層','抽取衛生紙')): return False
+    if spec not in ('72包','72入','72包120抽','120抽72包'): return False
+    if not all(x in t for x in ('kirkland','三層','抽取衛生紙')): return False
+    if not re.search(r'120(?:抽|張)',t): return False
+    if not re.search(r'(?<!\d)72(?:包|入)(?!\d)',t): return False
+    if re.search(r'(?:24|48)(?:包|入)|任選|混搭|二手|空盒',t): return False
+    return True
 
 def blocked_until(record, now):
     try:
@@ -184,11 +201,11 @@ def cross(item,s,now,budget,checkpoint):
                 try:
                     due=(datetime.datetime.fromisoformat(now)-datetime.datetime.fromisoformat(previous['time'])).total_seconds()>=86400
                 except (ValueError, KeyError, TypeError): pass
-            if previous.get('version') != '1.10' or previous.get('query')!=query:
+            if previous.get('version') != '1.11' or previous.get('query')!=query:
                 due=True
                 candidates.pop(platform,None)
-            if not candidates.get(platform) and due:
-                attempts[platform]={'query':query,'time':now,'version':'1.10'}
+            if due:
+                attempts[platform]={'query':query,'time':now,'version':'1.11'}
                 try: candidates[platform]=discover(query,platform); errors[platform]=None if candidates[platform] else '未找到候選（不代表未販售）'
                 except Exception as e: errors[platform]=str(e)[:300]
                 if not candidates.get(platform) and platform in SERP_PLATFORMS:
@@ -204,13 +221,12 @@ def cross(item,s,now,budget,checkpoint):
                         found=fallback_discover(query,platform)
                         if found: candidates[platform]=found; errors[platform]=None
                     except Exception as e: errors[platform]=(str(errors.get(platform))+'；Brave 備援失敗')[:300]
-            # Only auto-confirm exact model/GTIN identifiers explicitly supplied by user.
-            model=re.search(r'(?:GTIN|EAN|型號)\s*[:：]\s*([A-Za-z0-9-]{6,})',item.get('spec',''),re.I)
-            if model and item.get('autoMatch'):
-                matches=[c['url'] for c in candidates.get(platform,[]) if re.search(r'(?<![\w-])'+re.escape(model.group(1))+r'(?![\w-])',c.get('title',''),re.I)]
-                # Suggestions only: model alone cannot establish package quantity or condition.
-                r['suggested']=matches
-            continue
+            urls=[c['url'] for c in candidates.get(platform,[]) if exact_match(item,c.get('title',''))][:3]
+            r['suggested']=urls
+            if not urls:
+                r['success_count']=0; r['offer_count']=0
+                r['error']='沒有可安全自動比對的商品；請確認候選網址'
+                continue
         effective[platform]=urls
         by=r.setdefault('by_url',{}); values={}; failed=[]
         for url in urls:
@@ -227,6 +243,7 @@ def cross(item,s,now,budget,checkpoint):
             url=min(values,key=values.get); p=values[url]; current[platform]=p; winners[platform]=url
             r['url']=url; r['history']=by[url]['history']
         r['success_count']=len(values); r['offer_count']=len(urls)
+    s.setdefault('last_known',{}).update({k:{'price':v,'url':winners[k],'time':now} for k,v in current.items()})
     s['current']=current; s['winners']=winners; s['checked']=now
     if len(current)>=2:
         for platform,url,old,p in drops:
