@@ -1,4 +1,4 @@
-import json, os, re, urllib.request, datetime, html
+import json, os, re, urllib.request, datetime, html 
 from pathlib import Path
 from urllib.parse import urlparse
 from urllib.error import HTTPError
