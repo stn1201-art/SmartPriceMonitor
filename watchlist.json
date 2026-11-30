@@ -20,7 +20,10 @@
     "mode": "cross",
     "offers": {
       "PChome": "https://24h.pchome.com.tw/prod/DAAG4E-A900GRKVX",
-      "Costco": "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999"
+      "Costco": "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999",
+      "酷澎": [
+        "https://www.momoshop.com.tw/product/11735069?Area=search&mdiv=403&oid=1_1&cid=index&kw=%E7%A7%91%E5%85%8B%E8%98%AD+%E4%B8%89%E5%B1%A4%E6%8A%BD%E5%8F%96%E8%A1%9B%E7%94%9F%E7%B4%99+120%E6%8A%BD++72%E5%8C%85&ecTagNos="
+      ]
     }
   }
 ]
