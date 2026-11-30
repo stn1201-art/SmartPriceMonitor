@@ -100,10 +100,14 @@
       {
         "time": "2026-11-30T19:07:28.961449+00:00",
         "price": 1085.0
+      },
+      {
+        "time": "2026-11-30T19:21:12.721820+00:00",
+        "price": 1085.0
       }
     ],
     "events": [],
-    "checked": "2026-11-30T19:07:28.961449+00:00",
+    "checked": "2026-11-30T19:21:12.721820+00:00",
     "error": null
   },
   "e82434da-6e63-468d-8acd-85f92d99ca2d": {
@@ -199,10 +203,14 @@
       {
         "time": "2026-11-30T19:07:28.961449+00:00",
         "price": 549.0
+      },
+      {
+        "time": "2026-11-30T19:21:12.721820+00:00",
+        "price": 549.0
       }
     ],
     "events": [],
-    "checked": "2026-11-30T19:07:28.961449+00:00",
+    "checked": "2026-11-30T19:21:12.721820+00:00",
     "error": null
   },
   "a942e4f5-c73e-4773-acc1-6f4a75335ae9": {
@@ -952,14 +960,11 @@
   "3c73d089-dc3d-42c7-a9e6-7088afe0169c": {
     "history": [],
     "events": [],
-    "checked": "2026-11-30T19:07:28.961449+00:00",
+    "checked": "2026-11-30T19:21:12.721820+00:00",
     "platforms": {
       "酷澎": {
         "history": [],
-        "suggested": [
-          "https://www.tw.coupang.com/products/Kirkland-Signature-%E7%A7%91%E5%85%8B%E8%98%AD%E4%B8%89%E5%B1%A4%E6%8A%BD%E5%8F%96%E8%A1%9B%E7%94%9F%E7%B4%99120%E6%8A%BD-X-72%E5%85%A5-638387484377107",
-          "https://www.tw.coupang.com/products/Kirkland-Signature-%E7%A7%91%E5%85%8B%E8%98%AD-%E4%B8%89%E5%B1%A4%E6%8A%BD%E5%8F%96%E5%BC%8F%E8%A1%9B%E7%94%9F%E7%B4%99-120%E5%BC%B5-X-72%E5%8C%85-620472102158340"
-        ],
+        "suggested": [],
         "by_url": {
           "https://www.tw.coupang.com/products/Kirkland-Signature-%E7%A7%91%E5%85%8B%E8%98%AD%E4%B8%89%E5%B1%A4%E6%8A%BD%E5%8F%96%E8%A1%9B%E7%94%9F%E7%B4%99120%E6%8A%BD-X-72%E5%85%A5-638387484377107": {
             "history": [],
@@ -972,7 +977,7 @@
             "retry_after": "2026-12-01T18:51:04.009312+00:00"
           }
         },
-        "error": "HTTP Error 403: Forbidden",
+        "error": "HTTP Error 403: Forbidden；下次重試 UTC 2026-12-01T18:51:04.009312+00:00",
         "success_count": 0,
         "offer_count": 1
       },
@@ -981,7 +986,7 @@
         "suggested": [],
         "success_count": 0,
         "offer_count": 1,
-        "error": "HTTP Error 403: Forbidden",
+        "error": "HTTP Error 403: Forbidden；下次重試 UTC 2026-12-01T19:03:01.013402+00:00",
         "by_url": {
           "https://www.momoshop.com.tw/TP/TP0001342/goodsDetail/TP00013420000382?srsltid=AY6E960ftDyRNZh_kSdSItJ9A0qeqoBXhpXlrEEj7nUP-cwkWtj9G53c": {
             "history": [],
@@ -1014,11 +1019,13 @@
           {
             "time": "2026-11-30T19:07:28.961449+00:00",
             "price": 1085.0
+          },
+          {
+            "time": "2026-11-30T19:21:12.721820+00:00",
+            "price": 1085.0
           }
         ],
-        "suggested": [
-          "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999"
-        ],
+        "suggested": [],
         "by_url": {
           "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999": {
             "history": [
@@ -1036,6 +1043,10 @@
               },
               {
                 "time": "2026-11-30T19:07:28.961449+00:00",
+                "price": 1085.0
+              },
+              {
+                "time": "2026-11-30T19:21:12.721820+00:00",
                 "price": 1085.0
               }
             ],
@@ -1262,7 +1273,7 @@
       "Costco": {
         "price": 1085.0,
         "url": "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999",
-        "time": "2026-11-30T19:07:28.961449+00:00"
+        "time": "2026-11-30T19:21:12.721820+00:00"
       }
     }
   }
