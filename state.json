@@ -80,10 +80,14 @@
       {
         "time": "2026-11-30T18:07:36.911745+00:00",
         "price": 1085.0
+      },
+      {
+        "time": "2026-11-30T18:29:05.930676+00:00",
+        "price": 1085.0
       }
     ],
     "events": [],
-    "checked": "2026-11-30T18:07:36.911745+00:00",
+    "checked": "2026-11-30T18:29:05.930676+00:00",
     "error": null
   },
   "e82434da-6e63-468d-8acd-85f92d99ca2d": {
@@ -159,10 +163,14 @@
       {
         "time": "2026-11-30T18:07:36.911745+00:00",
         "price": 549.0
+      },
+      {
+        "time": "2026-11-30T18:29:05.930676+00:00",
+        "price": 549.0
       }
     ],
     "events": [],
-    "checked": "2026-11-30T18:07:36.911745+00:00",
+    "checked": "2026-11-30T18:29:05.930676+00:00",
     "error": null
   },
   "a942e4f5-c73e-4773-acc1-6f4a75335ae9": {
@@ -689,7 +697,7 @@
   },
   "__serpapi_budget__": {
     "month": "2026-11",
-    "attempts": 10
+    "attempts": 15
   },
   "848a4292-695b-477a-9433-5021ce747b97": {
     "history": [],
@@ -912,7 +920,7 @@
   "3c73d089-dc3d-42c7-a9e6-7088afe0169c": {
     "history": [],
     "events": [],
-    "checked": "2026-11-30T18:07:36.911745+00:00",
+    "checked": "2026-11-30T18:29:05.930676+00:00",
     "platforms": {
       "酷澎": {
         "history": []
@@ -933,28 +941,44 @@
     "candidates": {
       "PChome": [
         {
-          "url": "https://24h.pchome.com.tw/prod/DAAG8W-A900GP1PQ",
-          "title": "BOXMAN 超輕柔抽取式衛生紙150抽12包X7串/箱【PChome獨家銷售】\n(8953)\n$799\n$1,680\nP幣"
+          "url": "https://24h.pchome.com.tw/prod/DAAG0U-19009XSLX",
+          "title": "五月花 厚棒抽取式衛生紙(90抽x10包x3串)\n(538)\n$669\n$837\nP幣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/DAAG0W-A900FI873",
+          "title": "任選2件折100\nSILLACE 春風 寶島 抽取式衛生紙(130抽x8包x8串/箱)\n(2174)\n$749\n$1,120\nP幣\n滿額贈\n折扣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/DAAG01-A900HL8TY",
+          "title": "Kleenex 舒潔 棉柔厚韌三層抽取衛生紙110抽X30包/箱\n(1528)\n$569\n$1,399\nP幣"
         },
         {
           "url": "https://24h.pchome.com.tw/prod/DAAG4E-A900A8NSK",
           "title": "滿999折120\n倍潔雅 純萃柔感抽取式衛生紙(150抽x12包x5袋/箱) 【PChome24h獨家販售】\n(4547)\n$749\n$1,200\nP幣\n滿額贈\n折扣"
         },
         {
-          "url": "https://24h.pchome.com.tw/prod/DAAG5L-A900JNRE9",
-          "title": "頂極4層，比同級更厚↑20%*\nPASEO 百拭柔 4層頂極舒柔抽取式衛生紙90抽10包6袋/箱\n(6)\n$1,049\n$1,799\nP幣"
+          "url": "https://24h.pchome.com.tw/prod/DABL02-A900AW4JZ",
+          "title": "滿999折120\n倍潔雅 純萃柔感抽取式衛生紙(150抽x10包x8袋/箱)【原廠直營 PC獨家販售】\n(2722)\n$979\n$1,500\nP幣\n滿額贈\n折扣"
         },
         {
-          "url": "https://24h.pchome.com.tw/prod/DAAG4E-A900HIJ4P",
-          "title": "SILLACE 春風 超細柔抽取式衛生紙 110抽*72包/箱\n(162)\n$839\n$990\nP幣"
+          "url": "https://24h.pchome.com.tw/prod/DAAG01-A900A2LSR",
+          "title": "滿999折120\n倍潔雅 抽取式衛生紙(150抽10包6袋/箱)\n(492)\n$789\n$1,200\nP幣\n滿額贈\n折扣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/QFBI2K-A900A8BXU",
+          "title": "【南紡購物中心】\n抽取式衛生紙130抽x8包x6串\n(1)\n$710\n$879\n折價券\nP幣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/DAAG01-1900IZX80",
+          "title": "兼具柔軟與韌度的溫柔質地，紙質強韌，不易破\nKirkland 科克蘭 2串組-三層抽取式衛生紙 120抽x24包/串\n(30)\n$1,098\n$2,000\nP幣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/DAAG01-1900I2FGJ",
+          "title": "五月花 舒敏厚棒抽取式衛生紙(86+4抽x10包x3串)\n(95)\n$679\n$837\nP幣"
         },
         {
           "url": "https://24h.pchome.com.tw/prod/DAAG0W-A900BMV9A",
           "title": "任選2件折100\n春風貓為春風首發自創IP，療癒又超萌\nSILLACE 春風 春風貓抽取式衛生紙(100抽x12包x6串/箱)\n(17)\n$749\n$1,150\nP幣\n折扣"
-        },
-        {
-          "url": "https://24h.pchome.com.tw/prod/DAAG0S-1900HM8YV",
-          "title": "滿1199折80\nKleenex 舒潔 棉柔厚韌三層抽取衛生紙 110抽x30包x2箱(共60包)\n(556)\n$1,318\n下單再折\nP幣\n折扣"
         },
         {
           "url": "https://24h.pchome.com.tw/prod/DAAG19-A900JJR6L",
@@ -963,22 +987,6 @@
         {
           "url": "https://24h.pchome.com.tw/prod/DAAG0U-A90084LLY",
           "title": "五月花 新柔韌抽取衛生紙(100抽x10包x6袋/箱)\n(220)\n$759\n$1,524\nP幣\n滿額贈"
-        },
-        {
-          "url": "https://24h.pchome.com.tw/prod/DAAG0W-1900FZK3F",
-          "title": "【PChome購物x春風聯名款】\nSILLACE 春風 三層超厚柔感抽取衛生紙(100抽x8包x8串x2箱)\n(216)\n$1,398\n$2,064\nP幣"
-        },
-        {
-          "url": "https://24h.pchome.com.tw/prod/DAAG8M-A900GEVHF",
-          "title": "Kleenex 舒潔 極絨厚4層抽取衛生紙 80抽x10包x2串(大馬士革玫瑰香氛)\n(18)\n$638\nP幣"
-        },
-        {
-          "url": "https://24h.pchome.com.tw/prod/DAAG5L-A900HHN9H",
-          "title": "最高折80\nPASEO 3層柔韌舒適抽取式衛生紙(100抽10包/袋)\n(72)\n$159\n$259\nP幣\n滿額贈\n折扣"
-        },
-        {
-          "url": "https://24h.pchome.com.tw/prod/DAAG8M-A900FLZ65",
-          "title": "唯潔雅 萬用抽取式衛生紙 120抽x30包/串(輕巧包)\n(11)\n$489\nP幣"
         }
       ],
       "Costco": [
@@ -1037,28 +1045,33 @@
       "momo": "HTTP 403",
       "PChome": null,
       "Costco": null,
-      "iHerb": "HTTP 403；SerpApi 回傳錯誤（請查看帳戶控制台）"
+      "iHerb": "HTTP 403；SerpApi 回傳錯誤（請查看帳戶控制台；不輸出可能含金鑰的原文）"
     },
     "search_attempts": {
       "酷澎": {
         "query": "科克蘭 三層抽取衛生紙 72包",
-        "time": "2026-11-30T18:07:36.911745+00:00"
+        "time": "2026-11-30T18:29:05.930676+00:00",
+        "version": "1.10"
       },
       "momo": {
         "query": "科克蘭 三層抽取衛生紙 72包",
-        "time": "2026-11-30T18:07:36.911745+00:00"
+        "time": "2026-11-30T18:29:05.930676+00:00",
+        "version": "1.10"
       },
       "PChome": {
         "query": "科克蘭 三層抽取衛生紙 72包",
-        "time": "2026-11-30T18:07:36.911745+00:00"
+        "time": "2026-11-30T18:29:05.930676+00:00",
+        "version": "1.10"
       },
       "Costco": {
         "query": "科克蘭 三層抽取衛生紙 72包",
-        "time": "2026-11-30T18:07:36.911745+00:00"
+        "time": "2026-11-30T18:29:05.930676+00:00",
+        "version": "1.10"
       },
       "iHerb": {
         "query": "科克蘭 三層抽取衛生紙 72包",
-        "time": "2026-11-30T18:07:36.911745+00:00"
+        "time": "2026-11-30T18:29:05.930676+00:00",
+        "version": "1.10"
       }
     },
     "current": {},
