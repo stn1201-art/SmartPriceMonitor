@@ -18,6 +18,10 @@
     "name": "科克蘭 三層抽取衛生紙",
     "spec": "72包 120抽",
     "mode": "cross",
-    "offers": {}
+    "offers": {
+      "PChome": [
+        "https://24h.pchome.com.tw/prod/DAAG5L-A900HHN9H"
+      ]
+    }
   }
 ]
