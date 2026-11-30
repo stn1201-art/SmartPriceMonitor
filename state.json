@@ -64,10 +64,14 @@
       {
         "time": "2026-11-30T17:46:23.843190+00:00",
         "price": 1085.0
+      },
+      {
+        "time": "2026-11-30T17:50:18.539930+00:00",
+        "price": 1085.0
       }
     ],
     "events": [],
-    "checked": "2026-11-30T17:46:23.843190+00:00",
+    "checked": "2026-11-30T17:50:18.539930+00:00",
     "error": null
   },
   "e82434da-6e63-468d-8acd-85f92d99ca2d": {
@@ -127,10 +131,14 @@
       {
         "time": "2026-11-30T17:46:23.843190+00:00",
         "price": 549.0
+      },
+      {
+        "time": "2026-11-30T17:50:18.539930+00:00",
+        "price": 549.0
       }
     ],
     "events": [],
-    "checked": "2026-11-30T17:46:23.843190+00:00",
+    "checked": "2026-11-30T17:50:18.539930+00:00",
     "error": null
   },
   "a942e4f5-c73e-4773-acc1-6f4a75335ae9": {
@@ -657,6 +665,162 @@
   },
   "__serpapi_budget__": {
     "month": "2026-11",
-    "attempts": 4
+    "attempts": 7
+  },
+  "848a4292-695b-477a-9433-5021ce747b97": {
+    "history": [],
+    "events": [],
+    "checked": "2026-11-30T17:50:18.539930+00:00",
+    "platforms": {
+      "酷澎": {
+        "history": []
+      },
+      "momo": {
+        "history": []
+      },
+      "PChome": {
+        "history": []
+      },
+      "Costco": {
+        "history": []
+      },
+      "iHerb": {
+        "history": []
+      }
+    },
+    "candidates": {
+      "PChome": [
+        {
+          "url": "https://24h.pchome.com.tw/prod/DAAG4E-A900A8NSK",
+          "title": "滿999折120\n倍潔雅 純萃柔感抽取式衛生紙(150抽x12包x5袋/箱) 【PChome24h獨家販售】\n(4547)\n$749\n$1,200\nP幣\n滿額贈\n折扣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/DAAG0W-A900BMV9A",
+          "title": "任選2件折100\n春風貓為春風首發自創IP，療癒又超萌\nSILLACE 春風 春風貓抽取式衛生紙(100抽x12包x6串/箱)\n(17)\n$749\n$1,150\nP幣\n折扣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/DAAG19-A900JJR6L",
+          "title": "最高折100\n布丁小隊TEAMPURIN柔軟登場\nSILLACE 春風 布丁狗三層厚手抽取式衛生紙(90抽x20包/串)\n(10)\n$333\n$480\nP幣\n折扣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/DAAG8M-A900FLZ65",
+          "title": "唯潔雅 萬用抽取式衛生紙 120抽x30包/串(輕巧包)\n(11)\n$489\nP幣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/DAAG5L-A900HHN9H",
+          "title": "最高折80\nPASEO 3層柔韌舒適抽取式衛生紙(100抽10包/袋)\n(72)\n$159\n$259\nP幣\n滿額贈\n折扣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/DAAG0U-1900H2AWS",
+          "title": "得意 優質抽取式衛生紙100抽*24包*2串\n(65)\n$498\n$550\nP幣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/DAAG01-A900IW1SL",
+          "title": "6大安心保證\nKleenex 舒潔 2串組- 三層抽取式衛生紙 100抽 16包/串\n(3)\n$998\n$2,500\nP幣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/DAAG8W-1900GYE82",
+          "title": "BOXMAN 超輕柔抽取式衛生紙150抽12包X7串X2箱\n(165)\n$1,598\n$3,360\nP幣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/DAAG0W-1900H8688",
+          "title": "任選2件折100\nSILLACE 春風 寶島 抽取式衛生紙(130抽x8包x8串/箱)x3箱\n(21)\n$2,089\nP幣\n滿額贈\n折扣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/DEDG4K-A900IU6K8",
+          "title": "【南紡購物中心】獨家柔韌技術 紙質強韌好用\n五月花 新柔韌抽取式衛生紙(100抽x8包x6袋)\n(3)\n$689\n$840\n折價券\nP幣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/DAAG5L-A900A1ZDJ",
+          "title": "滿999折120\n倍潔雅 抽取式衛生紙(100抽8包10袋/箱)\n(92)\n$839\n$1,200\nP幣\n滿額贈\n折扣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/DAAG0W-A900AW86M",
+          "title": "任選2件折100\nSILLACE 春風 3層厚手新肌感超細柔抽取式衛生紙(100抽x10包x7串/箱)\n(25)\n$889\n$2,000\nP幣\n折扣"
+        }
+      ],
+      "Costco": [
+        {
+          "url": "https://www.costco.com.tw/Warehouse-Only/Household-Supplies/Toilet-Paper-Paper-Towels/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheets-X-24-Count/p/109999",
+          "title": "科克蘭 三層抽取衛生紙 120張 X 24入"
+        },
+        {
+          "url": "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999",
+          "title": "科克蘭 三層抽取衛生紙 120抽 X 72入"
+        },
+        {
+          "url": "https://www.costco.com.tw/Warehouse-Only/Household-Supplies/Toilet-Paper-Paper-Towels/Kleenex-Baby-Soft-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-24-Count/p/283928",
+          "title": "舒潔 三層抽取式衛生紙 120抽 X 24入"
+        },
+        {
+          "url": "https://www.costco.com.tw/Household-Baby-Toys/Household-Essentials/Toilet-Paper-Paper-Towels/Kleenex-Baby-Soft-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-64-Count/p/312200",
+          "title": "舒潔 三層抽取式衛生紙 120抽 X 64入"
+        },
+        {
+          "url": "https://www.costco.com.tw/Household-Baby-Toys/Household-Essentials/Toilet-Paper-Paper-Towels/Kirkland-Signature-Luncheon-Napkins-330-Sheet-X-4-Count/p/329281",
+          "title": "科克蘭 餐巾紙 330張 X 4小包"
+        },
+        {
+          "url": "https://www.costco.com.tw/Furniture-Kitchen/Kitchen-Dining/Food-Preservation/Kirkland-Signature-Foodservice-Foil-Pre-Cut-Single-Sheet-500-Count/p/54344",
+          "title": "科克蘭 抽取式鋁箔紙 500張"
+        },
+        {
+          "url": "https://www.costco.com.tw/Business-Delivery/Janitorial-Supplies/Household/Kirkland-Signature-Premium-Big-Roll-Create-A-Size-Kitchen-Towel-160-Sheet-X-12-Roll-X-24-Count/p/2768085",
+          "title": "科克蘭 兩層隨意撕特級廚房紙巾 160張 X 12捲 X 24入"
+        },
+        {
+          "url": "https://www.costco.com.tw/Business-Delivery/Janitorial-Supplies/Cleaning-Products/Kirkland-Signature-Bath-Tissue-425-Sheet-X-30-Roll-X-30-Count/p/2713045",
+          "title": "科克蘭 捲筒衛生紙 425張 X 30捲 X 30入"
+        },
+        {
+          "url": "https://www.costco.com.tw/c/Kirkland-Signature-Flushable-Wipes-64-Sheet-X-10-Pack/p/1652990",
+          "title": "科克蘭濕式衛生紙 64張 X 10包"
+        },
+        {
+          "url": "https://www.costco.com.tw/Household-Baby-Toys/Household-Essentials/Toilet-Paper-Paper-Towels/Kirkland-Signature-Premium-Big-Roll-Create-A-Size-Paper-Towel-160-Sheet-X-12-Roll/p/1768085",
+          "title": "科克蘭 兩層隨意撕特級廚房紙巾 160張 X 12捲"
+        },
+        {
+          "url": "https://www.costco.com.tw/c/Kirkland-Signature-Bath-Tissue-425-Sheet-X-30-Roll/p/1713045",
+          "title": "科克蘭 捲筒衛生紙 425張 X 30捲"
+        },
+        {
+          "url": "https://www.costco.com.tw/Household-Baby-Toys/Household-Essentials/Toilet-Paper-Paper-Towels/Mayflower-Multi-Function-Mini-Interfold-Tissue-Paper-130-Sheet-X-36-Pack/p/87901",
+          "title": "五月花 妙用綿柔抽取衛生紙 輕巧包 130抽 X 36入"
+        }
+      ]
+    },
+    "search_errors": {
+      "酷澎": "HTTP 403",
+      "momo": "HTTP 403",
+      "PChome": null,
+      "Costco": null,
+      "iHerb": "HTTP 403"
+    },
+    "search_attempts": {
+      "酷澎": {
+        "query": "科克蘭 三層抽取衛生紙 72包 120抽",
+        "time": "2026-11-30T17:50:18.539930+00:00"
+      },
+      "momo": {
+        "query": "科克蘭 三層抽取衛生紙 72包 120抽",
+        "time": "2026-11-30T17:50:18.539930+00:00"
+      },
+      "PChome": {
+        "query": "科克蘭 三層抽取衛生紙 72包 120抽",
+        "time": "2026-11-30T17:50:18.539930+00:00"
+      },
+      "Costco": {
+        "query": "科克蘭 三層抽取衛生紙 72包 120抽",
+        "time": "2026-11-30T17:50:18.539930+00:00"
+      },
+      "iHerb": {
+        "query": "科克蘭 三層抽取衛生紙 72包 120抽",
+        "time": "2026-11-30T17:50:18.539930+00:00"
+      }
+    },
+    "current": {},
+    "winners": {},
+    "error": null
   }
 }
