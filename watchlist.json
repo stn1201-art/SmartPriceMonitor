@@ -12,25 +12,5 @@
     "name": "倍淨2.0貓砂",
     "platform": "Costco",
     "url": "https://www.costco.com.tw/Household-Baby-Toys/Pet-Supplies/Cat-Litter-Dog-Potty-Training/PurreLand-20-Tofu-Cat-Litter-Original-5-L-X-6-Count/p/221647"
-  },
-  {
-    "id": "ec05d664-75b6-4dc2-a290-cefe38782b84",
-    "name": "科克蘭 三層抽取衛生紙",
-    "spec": "72包 120抽",
-    "mode": "cross",
-    "offers": {
-      "Costco": [
-        "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999"
-      ],
-      "PChome": [
-        "https://24h.pchome.com.tw/prod/DAAG4E-A900GRKVX"
-      ],
-      "momo": [
-        "https://www.momoshop.com.tw/TP/TP0001342/goodsDetail/TP00013420000382"
-      ],
-      "酷澎": [
-        "https://www.tw.coupang.com/products/Kirkland-Signature-%E4%B8%89%E5%B1%A4%E6%8A%BD%E5%8F%96%E5%BC%8F%E8%A1%9B%E7%94%9F%E7%B4%99-120%E6%8A%BD-24%E5%8C%85-756156339175440?itemId=756156339208206&vendorItemId=756156339077133&q=%E7%A7%91%E5%85%8B%E8%98%AD%20%E4%B8%89%E5%B1%A4%E6%8A%BD%E5%8F%96%E8%A1%9B%E7%94%9F%E7%B4%99%2072%E5%8C%85%20120%E6%8A%BD&searchId=299972124098110&sourceType=search&rank=2&itemsCount=60&searchRank=2&traceId=mx3j8p6l"
-      ]
-    }
   }
 ]
