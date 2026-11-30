@@ -4,7 +4,7 @@ from urllib.parse import urlparse
 ROOT=Path(__file__).parent
 PLATFORMS={'酷澎':'coupang.com','momo':'momoshop.com.tw','PChome':'pchome.com.tw','Costco':'costco.com.tw','iHerb':'iherb.com'}
 def request(url, data=None, headers=None):
-    req=urllib.request.Request(url,data=data,headers={'User-Agent':'SmartPriceMonitor/1.0',**(headers or {})})
+    req=urllib.request.Request(url,data=data,headers={'User-Agent':'SmartPriceMonitor/1.1',**(headers or {})})
     with urllib.request.urlopen(req,timeout=25) as r: return r.read().decode('utf-8')
 def price(url, platform):
     host=urlparse(url).hostname or ''; domain=PLATFORMS[platform]
@@ -39,10 +39,9 @@ def run():
         key=item['id']; s=state.setdefault(key,{'history':[],'events':[]}); s['checked']=now
         try:
             p=price(item['url'],item['platform']); h=s['history']; old=h[-1]['price'] if h else None; h.append({'time':now,'price':p}); s['history']=h[-1500:]; s['error']=None
-            target=item.get('target'); drop=item.get('discount',10); qualifies=(target is not None and p<=target) or (old is not None and p<old and (old-p)/old*100>=drop)
-            if not qualifies and s.get('last_alert_price') is not None and p>s['last_alert_price']: s['last_alert_price']=None
-            if qualifies and s.get('last_alert_price')!=p:
-                msg=f"{item['name']}｜{item['platform']}\n現價 NT${p:g}，前次 {old if old is not None else '無'}\n{item['url']}"; s['events'].append({'time':now,'message':msg}); s['last_alert_price']=p; s['pending']=msg
+            if old is not None and p < old:
+                msg=f"{item['name']}｜{item['platform']}\n現價 NT${p:g}，前次 NT${old:g}\n降價 NT${old-p:g}（{(old-p)/old*100:.2f}%）\n{item['url']}"
+                s['events'].append({'time':now,'message':msg}); s['pending']=msg
         except Exception as e: s['error']=str(e)
         if s.get('pending'):
             try:
