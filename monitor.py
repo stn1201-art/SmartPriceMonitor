@@ -6,9 +6,40 @@ PLATFORMS={'酷澎':'coupang.com','momo':'momoshop.com.tw','PChome':'pchome.com.
 def request(url, data=None, headers=None):
     req=urllib.request.Request(url,data=data,headers={'User-Agent':'SmartPriceMonitor/1.1',**(headers or {})})
     with urllib.request.urlopen(req,timeout=25) as r: return r.read().decode('utf-8')
+def costco_price(url):
+    from playwright.sync_api import sync_playwright
+    selector = 'sip-product-price-panel .product-price-amount sip-format-price .notranslate'
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(headless=True)
+        try:
+            page = browser.new_page(locale='zh-TW', viewport={'width': 1440, 'height': 1000})
+            response = page.goto(url, wait_until='domcontentloaded', timeout=45000)
+            if response and response.status >= 400:
+                raise ValueError(f'Costco HTTP {response.status}')
+            host = urlparse(page.url).hostname or ''
+            if not (host == 'costco.com.tw' or host.endswith('.costco.com.tw')):
+                raise ValueError('Costco 網址重新導向至其他網站')
+            product_id = re.search(r'/p/(\d+)', urlparse(url).path)
+            if product_id and not re.search(r'/p/' + product_id.group(1) + r'(?:/|$)', urlparse(page.url).path):
+                raise ValueError('Costco 商品頁重新導向')
+            locator = page.locator(selector).filter(visible=True)
+            locator.first.wait_for(state='visible', timeout=30000)
+            values = set()
+            for raw in locator.all_inner_texts():
+                match = re.fullmatch(r'\s*(?:NT\s*)?\$\s*([\d,]+(?:\.\d{1,2})?)\s*', raw)
+                if match:
+                    value = float(match.group(1).replace(',', ''))
+                    if value > 0: values.add(value)
+            if len(values) != 1:
+                raise ValueError('Costco 無法確認唯一商品售價')
+            return values.pop()
+        finally:
+            browser.close()
+
 def price(url, platform):
     host=urlparse(url).hostname or ''; domain=PLATFORMS[platform]
     if urlparse(url).scheme!='https' or not (host==domain or host.endswith('.'+domain)): raise ValueError('網址與平台不符')
+    if platform == "Costco": return costco_price(url)
     page=request(url)
     def walk(x):
         if isinstance(x,list):
@@ -38,11 +69,11 @@ def run():
     for item in config:
         key=item['id']; s=state.setdefault(key,{'history':[],'events':[]}); s['checked']=now
         try:
-            p=price(item['url'],item['platform']); h=s['history']; old=h[-1]['price'] if h else None; h.append({'time':now,'price':p}); s['history']=h[-1500:]; s['error']=None
+            p=price(item['url'],item['platform']); h=s['history']; old=h[-1]['price'] if h else None; h.append({'time':now,'price':p}); s['history']=h[-1500:]; s['error']=None; print(f"{item['name']}: NT${p:g}, previous={old}", flush=True)
             if old is not None and p < old:
                 msg=f"{item['name']}｜{item['platform']}\n現價 NT${p:g}，前次 NT${old:g}\n降價 NT${old-p:g}（{(old-p)/old*100:.2f}%）\n{item['url']}"
                 s['events'].append({'time':now,'message':msg}); s['pending']=msg
-        except Exception as e: s['error']=str(e)
+        except Exception as e: s['error']=str(e); print(f"{item['name']}: {e}", flush=True)
         if s.get('pending'):
             try:
                 if notify(s['pending']): s.pop('pending'); s['line_error']=None
