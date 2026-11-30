@@ -1,10 +1,11 @@
 import json, os, re, urllib.request, datetime, html
 from pathlib import Path
 from urllib.parse import urlparse
+from urllib.error import HTTPError
 ROOT=Path(__file__).parent
 PLATFORMS={'酷澎':'tw.coupang.com','momo':'momoshop.com.tw','PChome':'pchome.com.tw','Costco':'costco.com.tw','iHerb':'iherb.com'}
 def request(url, data=None, headers=None):
-    req=urllib.request.Request(url,data=data,headers={'User-Agent':'SmartPriceMonitor/1.9',**(headers or {})})
+    req=urllib.request.Request(url,data=data,headers={'User-Agent':'SmartPriceMonitor/1.10',**(headers or {})})
     with urllib.request.urlopen(req,timeout=25) as r: return r.read().decode('utf-8')
 def costco_price(url):
     from playwright.sync_api import sync_playwright
@@ -119,7 +120,7 @@ def fallback_discover(query, platform):
             out.append({'url':u,'title':row.get('title','')})
     return out[:12]
 
-# V1.9: search discovery only; search snippets are never confirmed prices.
+# V1.10: search discovery only; search snippets are never confirmed prices.
 SERP_LIMIT = 200
 SERP_PLATFORMS = {'酷澎', 'momo', 'iHerb'}
 
@@ -135,10 +136,12 @@ def serp_discover(query, platform, budget, checkpoint):
               'gl':'tw', 'hl':'zh-tw', 'api_key':key}
     try:
         data = json.loads(request('https://serpapi.com/search.json?'+urlencode(params)))
-    except Exception:
-        raise ValueError('SerpApi 請求失敗（請檢查額度或金鑰）') from None
+    except HTTPError as e:
+        raise ValueError(f'SerpApi HTTP {e.code}（請檢查額度或金鑰）') from None
+    except Exception as e:
+        raise ValueError(f'SerpApi 請求失敗：{type(e).__name__}') from None
     if data.get('error'):
-        raise ValueError('SerpApi 回傳錯誤（請查看帳戶控制台）')
+        raise ValueError('SerpApi 回傳錯誤（請查看帳戶控制台；不輸出可能含金鑰的原文）')
     out=[]; seen=set(); domain=PLATFORMS[platform]
     for row in data.get('organic_results', []):
         u=row.get('link',''); host=urlparse(u).hostname or ''
@@ -146,6 +149,24 @@ def serp_discover(query, platform, budget, checkpoint):
         if urlparse(u).scheme=='https' and (host==domain or host.endswith('.'+domain)) and m and m.group() not in seen:
             seen.add(m.group()); out.append({'url':u,'title':row.get('title','')[:180]})
     return out[:12]
+
+def search_queries(item):
+    name = item['name'].strip()
+    spec = item.get('spec', '').strip()
+    full = (name + ' ' + spec).strip()
+    short = re.sub(r'[，、,｜]+', ' ', name)
+    return list(dict.fromkeys(q for q in (full, short) if q))
+
+def blocked_until(record, now):
+    try:
+        return datetime.datetime.fromisoformat(record['retry_after']) > datetime.datetime.fromisoformat(now)
+    except (KeyError, TypeError, ValueError):
+        return False
+
+def record_failure(record, exc, now):
+    record['error'] = str(exc)[:400]
+    if (isinstance(exc, HTTPError) and exc.code in (403, 429)) or re.search(r'HTTP (403|429)\b', str(exc)):
+        record['retry_after'] = (datetime.datetime.fromisoformat(now) + datetime.timedelta(hours=24)).isoformat()
 
 def cross(item,s,now,budget,checkpoint):
     offers=item.get('offers') or {}
@@ -155,7 +176,7 @@ def cross(item,s,now,budget,checkpoint):
         r=records.setdefault(platform,{'history':[]}); raw=offers.get(platform,[])
         urls=list(dict.fromkeys(u for u in ([raw] if isinstance(raw,str) else raw if isinstance(raw,list) else []) if isinstance(u,str) and u))[:8]
         if not urls:
-            query=item['name']+' '+item.get('spec','')
+            queries=search_queries(item); query=queries[0]
             attempts=s.setdefault('search_attempts',{})
             previous=attempts.get(platform,{})
             due=True
@@ -163,15 +184,19 @@ def cross(item,s,now,budget,checkpoint):
                 try:
                     due=(datetime.datetime.fromisoformat(now)-datetime.datetime.fromisoformat(previous['time'])).total_seconds()>=86400
                 except (ValueError, KeyError, TypeError): pass
-            if previous.get('query') and previous['query']!=query:
+            if previous.get('version') != '1.10' or previous.get('query')!=query:
+                due=True
                 candidates.pop(platform,None)
             if not candidates.get(platform) and due:
-                attempts[platform]={'query':query,'time':now}
+                attempts[platform]={'query':query,'time':now,'version':'1.10'}
                 try: candidates[platform]=discover(query,platform); errors[platform]=None if candidates[platform] else '未找到候選（不代表未販售）'
                 except Exception as e: errors[platform]=str(e)[:300]
                 if not candidates.get(platform) and platform in SERP_PLATFORMS:
                     try:
-                        found=serp_discover(query,platform,budget,checkpoint)
+                        found=[]
+                        for variant in queries:
+                            found=serp_discover(variant,platform,budget,checkpoint)
+                            if found: break
                         if found: candidates[platform]=found; errors[platform]=None
                     except Exception as e: errors[platform]=(str(errors.get(platform))+'；'+str(e))[:300]
                 if not candidates.get(platform):
@@ -190,11 +215,13 @@ def cross(item,s,now,budget,checkpoint):
         by=r.setdefault('by_url',{}); values={}; failed=[]
         for url in urls:
             rec=by.setdefault(url,{'history':list(r.get('history',[])) if r.get('url')==url else []})
+            if blocked_until(rec,now):
+                failed.append(rec.get('error') or '暫停查價'); continue
             try:
                 p=price(url,platform); h=rec['history']; old=h[-1]['price'] if h else None
-                h.append({'time':now,'price':p}); rec['history']=h[-1500:]; rec['error']=None; values[url]=p
+                h.append({'time':now,'price':p}); rec['history']=h[-1500:]; rec['error']=None; rec.pop('retry_after',None); values[url]=p
                 if old is not None and p<old: drops.append((platform,url,old,p))
-            except Exception as e: rec['error']=str(e)[:400]; failed.append(rec['error'])
+            except Exception as e: record_failure(rec,e,now); failed.append(rec['error'])
         r['error']='；'.join(failed)[:400] if failed else None
         if values:
             url=min(values,key=values.get); p=values[url]; current[platform]=p; winners[platform]=url
@@ -229,11 +256,12 @@ def run():
         else:
             try:
                 if not item.get('url'): raise ValueError('單平台商品缺少網址；請確認清單 mode 與 offers 欄位')
+                if blocked_until(s,now): raise ValueError('暫停查價：平台拒絕存取，24小時後重試')
                 p=price(item['url'],item['platform']); h=s['history']; old=h[-1]['price'] if h else None; h.append({'time':now,'price':p}); s['history']=h[-1500:]; s['error']=None; print(f"{item['name']}: NT${p:g}, previous={old}", flush=True)
                 if old is not None and p < old:
                     msg=f"{item['name']}｜{item['platform']}\n現價 NT${p:g}，前次 NT${old:g}\n降價 NT${old-p:g}（{(old-p)/old*100:.2f}%）\n{item['url']}"
                     s['events'].append({'time':now,'message':msg}); s['pending']=msg
-            except Exception as e: s['error']=str(e); print(f"{item['name']}: {e}", flush=True)
+            except Exception as e: record_failure(s,e,now); print(f"{item['name']}: {e}", flush=True)
         if s.get('pending'):
             try:
                 if notify(s['pending']): s.pop('pending'); s['line_error']=None
