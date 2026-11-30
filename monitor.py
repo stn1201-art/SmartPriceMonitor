@@ -4,7 +4,7 @@ from urllib.parse import urlparse
 ROOT=Path(__file__).parent
 PLATFORMS={'酷澎':'coupang.com','momo':'momoshop.com.tw','PChome':'pchome.com.tw','Costco':'costco.com.tw','iHerb':'iherb.com'}
 def request(url, data=None, headers=None):
-    req=urllib.request.Request(url,data=data,headers={'User-Agent':'SmartPriceMonitor/1.8',**(headers or {})})
+    req=urllib.request.Request(url,data=data,headers={'User-Agent':'SmartPriceMonitor/1.9',**(headers or {})})
     with urllib.request.urlopen(req,timeout=25) as r: return r.read().decode('utf-8')
 def costco_price(url):
     from playwright.sync_api import sync_playwright
@@ -119,7 +119,35 @@ def fallback_discover(query, platform):
             out.append({'url':u,'title':row.get('title','')})
     return out[:12]
 
-def cross(item,s,now):
+# V1.9: search discovery only; search snippets are never confirmed prices.
+SERP_LIMIT = 200
+SERP_PLATFORMS = {'酷澎', 'momo', 'iHerb'}
+
+def serp_discover(query, platform, budget, checkpoint):
+    from urllib.parse import urlencode
+    key = os.getenv('SERPAPI_KEY')
+    if not key: return []
+    if budget['attempts'] >= SERP_LIMIT:
+        raise ValueError('SerpApi 本月本程式額度已達 200 次')
+    budget['attempts'] += 1
+    checkpoint()
+    params = {'engine':'google', 'q':'site:'+PLATFORMS[platform]+' '+query,
+              'gl':'tw', 'hl':'zh-tw', 'api_key':key}
+    try:
+        data = json.loads(request('https://serpapi.com/search.json?'+urlencode(params)))
+    except Exception:
+        raise ValueError('SerpApi 請求失敗（請檢查額度或金鑰）') from None
+    if data.get('error'):
+        raise ValueError('SerpApi 回傳錯誤（請查看帳戶控制台）')
+    out=[]; seen=set(); domain=PLATFORMS[platform]
+    for row in data.get('organic_results', []):
+        u=row.get('link',''); host=urlparse(u).hostname or ''
+        m=re.search(PATTERNS[platform],u,re.I)
+        if urlparse(u).scheme=='https' and (host==domain or host.endswith('.'+domain)) and m and m.group() not in seen:
+            seen.add(m.group()); out.append({'url':u,'title':row.get('title','')[:180]})
+    return out[:12]
+
+def cross(item,s,now,budget,checkpoint):
     offers=item.get('offers') or {}
     if not isinstance(offers,dict): raise ValueError('跨平台 offers 必須為物件')
     records=s.setdefault('platforms',{}); candidates=s.setdefault('candidates',{}); errors=s.setdefault('search_errors',{}); current={}; drops=[]; winners={}; effective={}
@@ -127,15 +155,30 @@ def cross(item,s,now):
         r=records.setdefault(platform,{'history':[]}); raw=offers.get(platform,[])
         urls=list(dict.fromkeys(u for u in ([raw] if isinstance(raw,str) else raw if isinstance(raw,list) else []) if isinstance(u,str) and u))[:8]
         if not urls:
-            if not candidates.get(platform):
-                query=item['name']+' '+item.get('spec','')
+            query=item['name']+' '+item.get('spec','')
+            attempts=s.setdefault('search_attempts',{})
+            previous=attempts.get(platform,{})
+            due=True
+            if previous.get('query')==query:
+                try:
+                    due=(datetime.datetime.fromisoformat(now)-datetime.datetime.fromisoformat(previous['time'])).total_seconds()>=86400
+                except (ValueError, KeyError, TypeError): pass
+            if previous.get('query') and previous['query']!=query:
+                candidates.pop(platform,None)
+            if not candidates.get(platform) and due:
+                attempts[platform]={'query':query,'time':now}
                 try: candidates[platform]=discover(query,platform); errors[platform]=None if candidates[platform] else '未找到候選（不代表未販售）'
                 except Exception as e: errors[platform]=str(e)[:300]
+                if not candidates.get(platform) and platform in SERP_PLATFORMS:
+                    try:
+                        found=serp_discover(query,platform,budget,checkpoint)
+                        if found: candidates[platform]=found; errors[platform]=None
+                    except Exception as e: errors[platform]=(str(errors.get(platform))+'；'+str(e))[:300]
                 if not candidates.get(platform):
                     try:
                         found=fallback_discover(query,platform)
                         if found: candidates[platform]=found; errors[platform]=None
-                    except Exception as e: errors[platform]=(str(errors.get(platform))+'；備援：'+str(e))[:300]
+                    except Exception as e: errors[platform]=(str(errors.get(platform))+'；Brave 備援失敗')[:300]
             # Only auto-confirm exact model/GTIN identifiers explicitly supplied by user.
             model=re.search(r'(?:GTIN|EAN|型號)\s*[:：]\s*([A-Za-z0-9-]{6,})',item.get('spec',''),re.I)
             if model and item.get('autoMatch'):
@@ -165,11 +208,19 @@ def cross(item,s,now):
                 s['events'].append({'time':now,'message':msg}); s['pending']=msg; break
 def run():
     config=json.loads((ROOT/'watchlist.json').read_text()); path=ROOT/'state.json'; state=json.loads(path.read_text()) if path.exists() else {}; now=datetime.datetime.now(datetime.timezone.utc).isoformat()
+    # Shared across all watched products; persisted in the existing state.json.
+    month=now[:7]
+    budget=state.setdefault('__serpapi_budget__',{})
+    if budget.get('month')!=month: budget.update(month=month,attempts=0)
+    def checkpoint():
+        tmp=path.with_suffix('.tmp')
+        tmp.write_text(json.dumps(state,ensure_ascii=False,indent=2))
+        tmp.replace(path)
     for item in config:
         key=item['id']; s=state.setdefault(key,{'history':[],'events':[]}); s['checked']=now
         if item.get('mode')=='cross' or isinstance(item.get('offers'),dict) or item.get('platform')=='跨平台':
             try:
-                cross(item,s,now)
+                cross(item,s,now,budget,checkpoint)
                 s['error']=None
                 print(f"{item['name']}: cross search={s.get('search_errors')}, prices={s.get('current')}",flush=True)
             except Exception as e:
@@ -188,5 +239,5 @@ def run():
                 if notify(s['pending']): s.pop('pending'); s['line_error']=None
                 else: s['line_error']='尚未設定 LINE 憑證'
             except Exception as e: s['line_error']=str(e)
-    path.write_text(json.dumps(state,ensure_ascii=False,indent=2))
+    checkpoint()
 if __name__=='__main__': run()
