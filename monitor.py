@@ -82,7 +82,7 @@ def notify(message):
     if not token or not user: return False
     request('https://api.line.me/v2/bot/message/push',json.dumps({'to':user,'messages':[{'type':'text','text':message}]}).encode(),{'Authorization':'Bearer '+token,'Content-Type':'application/json'})
     return True
-SEARCH={'酷澎':'https://www.tw.coupang.com/np/search?q=','momo':'https://www.momoshop.com.tw/search/searchShop.jsp?keyword=','PChome':'https://24h.pchome.com.tw/search/?q=','Costco':'https://www.costco.com.tw/search?text=','iHerb':'https://tw.iherb.com/search?kw='}
+SEARCH={'酷澎':'https://www.tw.coupang.com/search?component=&q=','momo':'https://www.momoshop.com.tw/search/searchShop.jsp?keyword=','PChome':'https://24h.pchome.com.tw/search/?q=','Costco':'https://www.costco.com.tw/search?text=','iHerb':'https://tw.iherb.com/search?kw='}
 PATTERNS={'酷澎':r'/vp/products/\d+','momo':r'goodsCode=\d+','PChome':r'/prod/[^/?#]+','Costco':r'/p/\d+','iHerb':r'/pr/[^/]+/\d+'}
 def discover(query, platform):
     from urllib.parse import quote, urljoin
