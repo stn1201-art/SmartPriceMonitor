@@ -8,7 +8,7 @@ def request(url, data=None, headers=None):
     with urllib.request.urlopen(req,timeout=25) as r: return r.read().decode('utf-8')
 def costco_price(url):
     from playwright.sync_api import sync_playwright
-    selector = 'sip-product-price-panel .product-price-amount sip-format-price .notranslate'
+    selector = 'sip-product-price-panel .price.product-detail .product-price-amount sip-format-price .notranslate'
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True)
         try:
@@ -22,17 +22,30 @@ def costco_price(url):
             product_id = re.search(r'/p/(\d+)', urlparse(url).path)
             if product_id and not re.search(r'/p/' + product_id.group(1) + r'(?:/|$)', urlparse(page.url).path):
                 raise ValueError('Costco 商品頁重新導向')
-            locator = page.locator(selector).filter(visible=True)
-            locator.first.wait_for(state='visible', timeout=30000)
-            values = set()
-            for raw in locator.all_inner_texts():
-                match = re.fullmatch(r'\s*(?:NT\s*)?\$\s*([\d,]+(?:\.\d{1,2})?)\s*', raw)
-                if match:
-                    value = float(match.group(1).replace(',', ''))
-                    if value > 0: values.add(value)
-            if len(values) != 1:
-                raise ValueError('Costco 無法確認唯一商品售價')
-            return values.pop()
+            import time
+            deadline = time.monotonic() + 30
+            last = None
+            stable = 0
+            raw_values = []
+            while time.monotonic() < deadline:
+                locator = page.locator(selector).filter(visible=True)
+                raw_values = locator.all_inner_texts()
+                values = set()
+                for raw in raw_values:
+                    match = re.fullmatch(r'\s*(?:(?:NT\s*)?[$＄])?\s*([0-9,]+(?:\.[0-9]{1,2})?)\s*', raw)
+                    if match:
+                        value = float(match.group(1).replace(',', ''))
+                        if value > 0: values.add(value)
+                current = next(iter(values)) if len(values) == 1 else None
+                stable = stable + 1 if current is not None and current == last else 0
+                last = current
+                if stable >= 2:
+                    print(f'Costco confirmed price: {current:g}', flush=True)
+                    return current
+                page.wait_for_timeout(1000)
+            broad = page.locator('sip-product-price-panel .product-price-amount sip-format-price .notranslate').filter(visible=True).all_inner_texts()
+            print(f'Costco diagnostics: HTTP={response.status if response else None}; title={page.title()!r}; detail={raw_values!r}; all={broad!r}', flush=True)
+            raise ValueError(f'Costco 無法確認唯一商品售價；主商品候選={str(raw_values)[:300]}；全部候選={str(broad)[:300]}')
         finally:
             browser.close()
 
