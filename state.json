@@ -52,10 +52,14 @@
       {
         "time": "2026-11-30T17:09:24.971635+00:00",
         "price": 1085.0
+      },
+      {
+        "time": "2026-11-30T17:16:40.601349+00:00",
+        "price": 1085.0
       }
     ],
     "events": [],
-    "checked": "2026-11-30T17:09:24.971635+00:00",
+    "checked": "2026-11-30T17:16:40.601349+00:00",
     "error": null
   },
   "e82434da-6e63-468d-8acd-85f92d99ca2d": {
@@ -103,10 +107,14 @@
       {
         "time": "2026-11-30T17:09:24.971635+00:00",
         "price": 549.0
+      },
+      {
+        "time": "2026-11-30T17:16:40.601349+00:00",
+        "price": 549.0
       }
     ],
     "events": [],
-    "checked": "2026-11-30T17:09:24.971635+00:00",
+    "checked": "2026-11-30T17:16:40.601349+00:00",
     "error": null
   },
   "a942e4f5-c73e-4773-acc1-6f4a75335ae9": {
@@ -276,7 +284,7 @@
   "ec05d664-75b6-4dc2-a290-cefe38782b84": {
     "history": [],
     "events": [],
-    "checked": "2026-11-30T17:09:24.971635+00:00",
+    "checked": "2026-11-30T17:16:40.601349+00:00",
     "platforms": {
       "酷澎": {
         "history": []
@@ -288,7 +296,27 @@
         "history": []
       },
       "Costco": {
-        "history": []
+        "history": [
+          {
+            "time": "2026-11-30T17:16:40.601349+00:00",
+            "price": 1085.0
+          }
+        ],
+        "by_url": {
+          "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999": {
+            "history": [
+              {
+                "time": "2026-11-30T17:16:40.601349+00:00",
+                "price": 1085.0
+              }
+            ],
+            "error": null
+          }
+        },
+        "error": null,
+        "url": "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999",
+        "success_count": 1,
+        "offer_count": 1
       },
       "iHerb": {
         "history": []
@@ -403,8 +431,12 @@
       "Costco": null,
       "iHerb": "HTTP 403"
     },
-    "current": {},
-    "winners": {},
+    "current": {
+      "Costco": 1085.0
+    },
+    "winners": {
+      "Costco": "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999"
+    },
     "error": null
   }
 }
