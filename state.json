@@ -60,10 +60,14 @@
       {
         "time": "2026-11-30T17:21:23.977546+00:00",
         "price": 1085.0
+      },
+      {
+        "time": "2026-11-30T17:46:23.843190+00:00",
+        "price": 1085.0
       }
     ],
     "events": [],
-    "checked": "2026-11-30T17:21:23.977546+00:00",
+    "checked": "2026-11-30T17:46:23.843190+00:00",
     "error": null
   },
   "e82434da-6e63-468d-8acd-85f92d99ca2d": {
@@ -119,10 +123,14 @@
       {
         "time": "2026-11-30T17:21:23.977546+00:00",
         "price": 549.0
+      },
+      {
+        "time": "2026-11-30T17:46:23.843190+00:00",
+        "price": 549.0
       }
     ],
     "events": [],
-    "checked": "2026-11-30T17:21:23.977546+00:00",
+    "checked": "2026-11-30T17:46:23.843190+00:00",
     "error": null
   },
   "a942e4f5-c73e-4773-acc1-6f4a75335ae9": {
@@ -292,7 +300,7 @@
   "ec05d664-75b6-4dc2-a290-cefe38782b84": {
     "history": [],
     "events": [],
-    "checked": "2026-11-30T17:21:23.977546+00:00",
+    "checked": "2026-11-30T17:46:23.843190+00:00",
     "platforms": {
       "酷澎": {
         "history": [],
@@ -323,6 +331,10 @@
           {
             "time": "2026-11-30T17:21:23.977546+00:00",
             "price": 1580.0
+          },
+          {
+            "time": "2026-11-30T17:46:23.843190+00:00",
+            "price": 1580.0
           }
         ],
         "by_url": {
@@ -330,6 +342,10 @@
             "history": [
               {
                 "time": "2026-11-30T17:21:23.977546+00:00",
+                "price": 1580.0
+              },
+              {
+                "time": "2026-11-30T17:46:23.843190+00:00",
                 "price": 1580.0
               }
             ],
@@ -350,6 +366,10 @@
           {
             "time": "2026-11-30T17:21:23.977546+00:00",
             "price": 1085.0
+          },
+          {
+            "time": "2026-11-30T17:46:23.843190+00:00",
+            "price": 1085.0
           }
         ],
         "by_url": {
@@ -361,6 +381,10 @@
               },
               {
                 "time": "2026-11-30T17:21:23.977546+00:00",
+                "price": 1085.0
+              },
+              {
+                "time": "2026-11-30T17:46:23.843190+00:00",
                 "price": 1085.0
               }
             ],
@@ -493,12 +517,18 @@
       "PChome": "https://24h.pchome.com.tw/prod/DAAG4E-A900GRKVX",
       "Costco": "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999"
     },
-    "error": null
+    "error": null,
+    "search_attempts": {
+      "iHerb": {
+        "query": "科克蘭 三層抽取衛生紙 72包 120抽",
+        "time": "2026-11-30T17:46:23.843190+00:00"
+      }
+    }
   },
   "f23529fe-237c-41b3-b6f4-4a951257f49b": {
     "history": [],
     "events": [],
-    "checked": "2026-11-30T17:21:23.977546+00:00",
+    "checked": "2026-11-30T17:46:23.843190+00:00",
     "platforms": {
       "酷澎": {
         "history": []
@@ -592,17 +622,41 @@
           "url": "https://www.costco.com.tw/Furniture-Kitchen/Bedding/Mattress-Toppers/Serta-Mattress-91-cm-X-188-cm-X-2-Count/p/155556",
           "title": "Serta 雙人加大標準床下墊 91公分 X 188公分 X 2床"
         }
+      ],
+      "iHerb": [
+        {
+          "url": "https://tw.iherb.com/pr/i/27509",
+          "title": "https://tw.iherb.com/pr/i/27509"
+        }
       ]
     },
     "search_errors": {
-      "酷澎": "HTTP 403",
-      "momo": "HTTP 403",
+      "酷澎": "HTTP 403；SerpApi 回傳錯誤（請查看帳戶控制台）",
+      "momo": "HTTP 403；SerpApi 回傳錯誤（請查看帳戶控制台）",
       "PChome": null,
       "Costco": null,
-      "iHerb": "HTTP 403"
+      "iHerb": null
     },
     "current": {},
     "winners": {},
-    "error": null
+    "error": null,
+    "search_attempts": {
+      "酷澎": {
+        "query": "歐普蒙特, 金標準 5.05 磅",
+        "time": "2026-11-30T17:46:23.843190+00:00"
+      },
+      "momo": {
+        "query": "歐普蒙特, 金標準 5.05 磅",
+        "time": "2026-11-30T17:46:23.843190+00:00"
+      },
+      "iHerb": {
+        "query": "歐普蒙特, 金標準 5.05 磅",
+        "time": "2026-11-30T17:46:23.843190+00:00"
+      }
+    }
+  },
+  "__serpapi_budget__": {
+    "month": "2026-11",
+    "attempts": 4
   }
 }
