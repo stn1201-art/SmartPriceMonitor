@@ -2,7 +2,7 @@ import json, os, re, urllib.request, datetime, html
 from pathlib import Path
 from urllib.parse import urlparse
 ROOT=Path(__file__).parent
-PLATFORMS={'酷澎':'coupang.com','momo':'momoshop.com.tw','PChome':'pchome.com.tw','Costco':'costco.com.tw','iHerb':'iherb.com'}
+PLATFORMS={'酷澎':'tw.coupang.com','momo':'momoshop.com.tw','PChome':'pchome.com.tw','Costco':'costco.com.tw','iHerb':'iherb.com'}
 def request(url, data=None, headers=None):
     req=urllib.request.Request(url,data=data,headers={'User-Agent':'SmartPriceMonitor/1.9',**(headers or {})})
     with urllib.request.urlopen(req,timeout=25) as r: return r.read().decode('utf-8')
