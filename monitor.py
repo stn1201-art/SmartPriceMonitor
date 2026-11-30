@@ -4,7 +4,7 @@ from urllib.parse import urlparse
 ROOT=Path(__file__).parent
 PLATFORMS={'酷澎':'coupang.com','momo':'momoshop.com.tw','PChome':'pchome.com.tw','Costco':'costco.com.tw','iHerb':'iherb.com'}
 def request(url, data=None, headers=None):
-    req=urllib.request.Request(url,data=data,headers={'User-Agent':'SmartPriceMonitor/1.7',**(headers or {})})
+    req=urllib.request.Request(url,data=data,headers={'User-Agent':'SmartPriceMonitor/1.8',**(headers or {})})
     with urllib.request.urlopen(req,timeout=25) as r: return r.read().decode('utf-8')
 def costco_price(url):
     from playwright.sync_api import sync_playwright
@@ -106,27 +106,62 @@ def discover(query, platform):
                 if len(out)>=12: break
             return out
         finally: browser.close()
+def fallback_discover(query, platform):
+    # Optional official Brave Search API; no attempt to bypass retailer access controls.
+    from urllib.parse import quote
+    key=os.getenv('BRAVE_SEARCH_KEY')
+    if not key: return []
+    data=json.loads(request('https://api.search.brave.com/res/v1/web/search?q='+quote('site:'+PLATFORMS[platform]+' '+query),headers={'X-Subscription-Token':key,'Accept':'application/json'}))
+    out=[]
+    for row in data.get('web',{}).get('results',[]):
+        u=row.get('url',''); host=urlparse(u).hostname or ''; domain=PLATFORMS[platform]
+        if urlparse(u).scheme=='https' and (host==domain or host.endswith('.'+domain)) and re.search(PATTERNS[platform],u,re.I):
+            out.append({'url':u,'title':row.get('title','')})
+    return out[:12]
+
 def cross(item,s,now):
-    offers=item.get('offers') or {};
+    offers=item.get('offers') or {}
     if not isinstance(offers,dict): raise ValueError('跨平台 offers 必須為物件')
-    offers={k:v for k,v in offers.items() if k in PLATFORMS and isinstance(v,str) and v}; records=s.setdefault('platforms',{}); candidates=s.setdefault('candidates',{}); errors=s.setdefault('search_errors',{}); drops=[]; current={}
+    records=s.setdefault('platforms',{}); candidates=s.setdefault('candidates',{}); errors=s.setdefault('search_errors',{}); current={}; drops=[]; winners={}; effective={}
     for platform in PLATFORMS:
-        r=records.setdefault(platform,{'history':[]}); url=offers.get(platform)
-        if not url:
+        r=records.setdefault(platform,{'history':[]}); raw=offers.get(platform,[])
+        urls=list(dict.fromkeys(u for u in ([raw] if isinstance(raw,str) else raw if isinstance(raw,list) else []) if isinstance(u,str) and u))[:8]
+        if not urls:
             if not candidates.get(platform):
-                try: candidates[platform]=discover(item['name']+' '+item.get('spec',''),platform); errors[platform]=None if candidates[platform] else '未找到候選（不代表未販售）'
+                query=item['name']+' '+item.get('spec','')
+                try: candidates[platform]=discover(query,platform); errors[platform]=None if candidates[platform] else '未找到候選（不代表未販售）'
                 except Exception as e: errors[platform]=str(e)[:300]
+                if not candidates.get(platform):
+                    try:
+                        found=fallback_discover(query,platform)
+                        if found: candidates[platform]=found; errors[platform]=None
+                    except Exception as e: errors[platform]=(str(errors.get(platform))+'；備援：'+str(e))[:300]
+            # Only auto-confirm exact model/GTIN identifiers explicitly supplied by user.
+            model=re.search(r'(?:GTIN|EAN|型號)\s*[:：]\s*([A-Za-z0-9-]{6,})',item.get('spec',''),re.I)
+            if model and item.get('autoMatch'):
+                matches=[c['url'] for c in candidates.get(platform,[]) if re.search(r'(?<![\w-])'+re.escape(model.group(1))+r'(?![\w-])',c.get('title',''),re.I)]
+                # Suggestions only: model alone cannot establish package quantity or condition.
+                r['suggested']=matches
             continue
-        if r.get('url')!=url: r.clear(); r.update(url=url,history=[])
-        try:
-            p=price(url,platform); h=r['history']; old=h[-1]['price'] if h else None; h.append({'time':now,'price':p}); r['history']=h[-1500:]; r['error']=None; current[platform]=p
-            if old is not None and p<old: drops.append((platform,old,p))
-        except Exception as e: r['error']=str(e)[:400]
-    s['current']=current; s['checked']=now
-    if len(current)>=2 and len(current)==len(offers):
-        for platform,old,p in drops:
+        effective[platform]=urls
+        by=r.setdefault('by_url',{}); values={}; failed=[]
+        for url in urls:
+            rec=by.setdefault(url,{'history':list(r.get('history',[])) if r.get('url')==url else []})
+            try:
+                p=price(url,platform); h=rec['history']; old=h[-1]['price'] if h else None
+                h.append({'time':now,'price':p}); rec['history']=h[-1500:]; rec['error']=None; values[url]=p
+                if old is not None and p<old: drops.append((platform,url,old,p))
+            except Exception as e: rec['error']=str(e)[:400]; failed.append(rec['error'])
+        r['error']='；'.join(failed)[:400] if failed else None
+        if values:
+            url=min(values,key=values.get); p=values[url]; current[platform]=p; winners[platform]=url
+            r['url']=url; r['history']=by[url]['history']
+        r['success_count']=len(values); r['offer_count']=len(urls)
+    s['current']=current; s['winners']=winners; s['checked']=now
+    if len(current)>=2:
+        for platform,url,old,p in drops:
             if p==min(current.values()):
-                msg=f"{item['name']}｜{platform} 降價成為已確認平台最低價\nNT${old:g} → NT${p:g}（比較 {len(current)}/5 平台，不含未確認運費）\n{offers[platform]}"
+                msg=f"{item['name']}｜{platform} 降價至本次成功查價最低價\nNT${old:g} → NT${p:g}（比較 {len(current)}/5 平台，不含未知運費）\n{url}"
                 s['events'].append({'time':now,'message':msg}); s['pending']=msg; break
 def run():
     config=json.loads((ROOT/'watchlist.json').read_text()); path=ROOT/'state.json'; state=json.loads(path.read_text()) if path.exists() else {}; now=datetime.datetime.now(datetime.timezone.utc).isoformat()
