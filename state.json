@@ -136,10 +136,14 @@
       {
         "time": "2026-12-01T04:00:00.006524+00:00",
         "price": 1085.0
+      },
+      {
+        "time": "2026-12-01T04:48:56.592681+00:00",
+        "price": 1085.0
       }
     ],
     "events": [],
-    "checked": "2026-12-01T04:00:00.006524+00:00",
+    "checked": "2026-12-01T04:48:56.592681+00:00",
     "error": null
   },
   "e82434da-6e63-468d-8acd-85f92d99ca2d": {
@@ -271,10 +275,14 @@
       {
         "time": "2026-12-01T04:00:00.006524+00:00",
         "price": 549.0
+      },
+      {
+        "time": "2026-12-01T04:48:56.592681+00:00",
+        "price": 549.0
       }
     ],
     "events": [],
-    "checked": "2026-12-01T04:00:00.006524+00:00",
+    "checked": "2026-12-01T04:48:56.592681+00:00",
     "error": null
   },
   "a942e4f5-c73e-4773-acc1-6f4a75335ae9": {
@@ -801,7 +809,7 @@
   },
   "__serpapi_budget__": {
     "month": "2026-12",
-    "attempts": 0
+    "attempts": 2
   },
   "848a4292-695b-477a-9433-5021ce747b97": {
     "history": [],
@@ -1024,7 +1032,7 @@
   "3c73d089-dc3d-42c7-a9e6-7088afe0169c": {
     "history": [],
     "events": [],
-    "checked": "2026-12-01T04:00:00.006524+00:00",
+    "checked": "2026-12-01T04:48:56.592681+00:00",
     "platforms": {
       "酷澎": {
         "history": [],
@@ -1041,21 +1049,22 @@
             "retry_after": "2026-12-01T18:51:04.009312+00:00"
           }
         },
-        "error": "HTTP Error 403: Forbidden；下次重試 UTC 2026-12-01T18:51:04.009312+00:00",
+        "error": "使用者確認未販售",
         "success_count": 0,
-        "offer_count": 1
+        "offer_count": 0
       },
       "momo": {
         "history": [],
         "suggested": [],
         "success_count": 0,
         "offer_count": 1,
-        "error": "HTTP Error 403: Forbidden；下次重試 UTC 2026-12-01T19:03:01.013402+00:00",
+        "error": "momo HTTP 403；下次重試 UTC 2026-12-02T04:48:56.592681+00:00",
         "by_url": {
           "https://www.momoshop.com.tw/TP/TP0001342/goodsDetail/TP00013420000382?srsltid=AY6E960ftDyRNZh_kSdSItJ9A0qeqoBXhpXlrEEj7nUP-cwkWtj9G53c": {
             "history": [],
-            "error": "HTTP Error 403: Forbidden",
-            "retry_after": "2026-12-01T19:03:01.013402+00:00"
+            "error": "momo HTTP 403",
+            "retry_after": "2026-12-02T04:48:56.592681+00:00",
+            "retry_version": "1.13"
           }
         }
       },
@@ -1067,6 +1076,10 @@
           },
           {
             "time": "2026-12-01T04:00:00.006524+00:00",
+            "price": 1580.0
+          },
+          {
+            "time": "2026-12-01T04:48:56.592681+00:00",
             "price": 1580.0
           }
         ],
@@ -1084,9 +1097,14 @@
               {
                 "time": "2026-12-01T04:00:00.006524+00:00",
                 "price": 1580.0
+              },
+              {
+                "time": "2026-12-01T04:48:56.592681+00:00",
+                "price": 1580.0
               }
             ],
-            "error": null
+            "error": null,
+            "retry_version": "1.13"
           }
         },
         "url": "https://24h.pchome.com.tw/prod/DAAG4E-A900GRKVX"
@@ -1143,6 +1161,10 @@
           },
           {
             "time": "2026-12-01T04:00:00.006524+00:00",
+            "price": 1085.0
+          },
+          {
+            "time": "2026-12-01T04:48:56.592681+00:00",
             "price": 1085.0
           }
         ],
@@ -1201,9 +1223,14 @@
               {
                 "time": "2026-12-01T04:00:00.006524+00:00",
                 "price": 1085.0
+              },
+              {
+                "time": "2026-12-01T04:48:56.592681+00:00",
+                "price": 1085.0
               }
             ],
-            "error": null
+            "error": null,
+            "retry_version": "1.13"
           }
         },
         "error": null,
@@ -1386,7 +1413,7 @@
       "momo": null,
       "PChome": null,
       "Costco": null,
-      "iHerb": "HTTP 403；SerpApi 回傳錯誤：未知錯誤（請查看控制台）"
+      "iHerb": "HTTP 403"
     },
     "search_attempts": {
       "酷澎": {
@@ -1411,8 +1438,8 @@
       },
       "iHerb": {
         "query": "科克蘭 三層抽取衛生紙 72包",
-        "time": "2026-11-30T18:51:04.009312+00:00",
-        "version": "1.11"
+        "time": "2026-12-01T04:48:56.592681+00:00",
+        "version": "1.13"
       }
     },
     "current": {
@@ -1428,13 +1455,21 @@
       "Costco": {
         "price": 1085.0,
         "url": "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999",
-        "time": "2026-12-01T04:00:00.006524+00:00"
+        "time": "2026-12-01T04:48:56.592681+00:00"
       },
       "PChome": {
         "price": 1580.0,
         "url": "https://24h.pchome.com.tw/prod/DAAG4E-A900GRKVX",
-        "time": "2026-12-01T04:00:00.006524+00:00"
+        "time": "2026-12-01T04:48:56.592681+00:00"
       }
     }
+  },
+  "__version__": "1.13",
+  "b2133cc4-d1e1-49aa-bcbf-5fa51f43542e": {
+    "history": [],
+    "events": [],
+    "checked": "2026-12-01T04:48:56.592681+00:00",
+    "error": "酷澎 HTTP 403",
+    "retry_after": "2026-12-02T04:48:56.592681+00:00"
   }
 }
