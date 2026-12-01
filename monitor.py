@@ -5,7 +5,7 @@ from urllib.error import HTTPError
 ROOT=Path(__file__).parent
 PLATFORMS={'酷澎':'tw.coupang.com','momo':'momoshop.com.tw','PChome':'pchome.com.tw','Costco':'costco.com.tw','iHerb':'iherb.com'}
 def request(url, data=None, headers=None):
-    req=urllib.request.Request(url,data=data,headers={'User-Agent':'SmartPriceMonitor/1.11',**(headers or {})})
+    req=urllib.request.Request(url,data=data,headers={'User-Agent':'SmartPriceMonitor/1.13',**(headers or {})})
     with urllib.request.urlopen(req,timeout=25) as r: return r.read().decode('utf-8')
 def costco_price(url):
     from playwright.sync_api import sync_playwright
@@ -127,7 +127,7 @@ def discover(query, platform):
             for a in links:
                 u=a['url']; host=urlparse(u).hostname or ''; m=re.search(PATTERNS[platform],u,re.I)
                 if urlparse(u).scheme!='https' or not (host==domain or host.endswith('.'+domain)) or not m or not a['title'] or m.group() in seen: continue
-                seen.add(m.group()); out.append({'url':u,'title':a['title'][:180]})
+                seen.add(m.group()); out.append({'url':u,'title':a['title']})
                 if len(out)>=12: break
             return out
         finally: browser.close()
@@ -144,7 +144,7 @@ def fallback_discover(query, platform):
             out.append({'url':u,'title':row.get('title','')})
     return out[:12]
 
-# V1.11: search discovery only; search snippets are never confirmed prices.
+# V1.13: search discovery only; search snippets are never confirmed prices.
 SERP_LIMIT = 200
 SERP_PLATFORMS = {'酷澎', 'momo', 'iHerb'}
 
@@ -173,7 +173,7 @@ def serp_discover(query, platform, budget, checkpoint):
         u=row.get('link',''); host=urlparse(u).hostname or ''
         m=re.search(PATTERNS[platform],u,re.I)
         if urlparse(u).scheme=='https' and (host==domain or host.endswith('.'+domain)) and m and m.group() not in seen:
-            seen.add(m.group()); out.append({'url':u,'title':row.get('title','')[:180]})
+            seen.add(m.group()); out.append({'url':u,'title':row.get('title','')})
     return out[:12]
 
 def search_queries(item):
@@ -215,6 +215,9 @@ def cross(item,s,now,budget,checkpoint):
     records=s.setdefault('platforms',{}); candidates=s.setdefault('candidates',{}); errors=s.setdefault('search_errors',{}); current={}; drops=[]; winners={}; effective={}
     for platform in PLATFORMS:
         r=records.setdefault(platform,{'history':[]}); raw=offers.get(platform,[])
+        if platform in item.get('excluded_platforms', []):
+            r.update(error='使用者確認未販售', success_count=0, offer_count=0)
+            continue
         urls=list(dict.fromkeys(u for u in ([raw] if isinstance(raw,str) else raw if isinstance(raw,list) else []) if isinstance(u,str) and u))[:8]
         if not urls:
             queries=search_queries(item); query=queries[0]
@@ -225,11 +228,11 @@ def cross(item,s,now,budget,checkpoint):
                 try:
                     due=(datetime.datetime.fromisoformat(now)-datetime.datetime.fromisoformat(previous['time'])).total_seconds()>=86400
                 except (ValueError, KeyError, TypeError): pass
-            if previous.get('version') != '1.11' or previous.get('query')!=query:
+            if previous.get('version') != '1.13' or previous.get('query')!=query:
                 due=True
                 candidates.pop(platform,None)
             if due:
-                attempts[platform]={'query':query,'time':now,'version':'1.11'}
+                attempts[platform]={'query':query,'time':now,'version':'1.13'}
                 try: candidates[platform]=discover(query,platform); errors[platform]=None if candidates[platform] else '未找到候選（不代表未販售）'
                 except Exception as e: errors[platform]=str(e)[:300]
                 if not candidates.get(platform) and platform in SERP_PLATFORMS:
@@ -256,13 +259,14 @@ def cross(item,s,now,budget,checkpoint):
         by=r.setdefault('by_url',{}); values={}; failed=[]
         for url in urls:
             rec=by.setdefault(url,{'history':list(r.get('history',[])) if r.get('url')==url else []})
-            if blocked_until(rec,now):
+            if blocked_until(rec,now) and not (platform in ('酷澎','momo') and rec.get('retry_version') != '1.13' and '403' in rec.get('error','')):
                 failed.append((rec.get('error') or '暫停查價') + '；下次重試 UTC ' + rec['retry_after']); continue
+            rec['retry_version']='1.13'
             try:
                 p=price(url,platform); h=rec['history']; old=h[-1]['price'] if h else None
                 h.append({'time':now,'price':p}); rec['history']=h[-1500:]; rec['error']=None; rec.pop('retry_after',None); values[url]=p
                 if old is not None and p<old: drops.append((platform,url,old,p))
-            except Exception as e: record_failure(rec,e,now); failed.append(rec['error'])
+            except Exception as e: record_failure(rec,e,now); failed.append(rec['error'] + ('；下次重試 UTC '+rec['retry_after'] if rec.get('retry_after') else ''))
         r['error']='；'.join(failed)[:400] if failed else None
         if values:
             url=min(values,key=values.get); p=values[url]; current[platform]=p; winners[platform]=url
@@ -273,7 +277,7 @@ def cross(item,s,now,budget,checkpoint):
     if len(current)>=2:
         for platform,url,old,p in drops:
             if p==min(current.values()):
-                msg=f"{item['name']}｜{platform} 降價至本次成功查價最低價\nNT${old:g} → NT${p:g}（比較 {len(current)}/5 平台，不含未知運費）\n{url}"
+                msg=f"{item['name']}｜{platform} 降價至本次成功查價最低價\nNT${old:g} → NT${p:g}（比較 {len(current)}/{sum(k not in item.get('excluded_platforms',[]) for k in PLATFORMS)} 平台，不含未知運費）\n{url}"
                 s['events'].append({'time':now,'message':msg}); s['pending']=msg; break
 def run():
     config=json.loads((ROOT/'watchlist.json').read_text()); path=ROOT/'state.json'; state=json.loads(path.read_text()) if path.exists() else {}; now=datetime.datetime.now(datetime.timezone.utc).isoformat()
@@ -285,6 +289,7 @@ def run():
         tmp=path.with_suffix('.tmp')
         tmp.write_text(json.dumps(state,ensure_ascii=False,indent=2))
         tmp.replace(path)
+    state['__version__']='1.13'
     for item in config:
         key=item['id']; s=state.setdefault(key,{'history':[],'events':[]}); s['checked']=now
         if item.get('mode')=='cross' or isinstance(item.get('offers'),dict) or item.get('platform')=='跨平台':
