@@ -49,8 +49,6 @@
     "spec": "1L",
     "mode": "cross",
     "offers": {},
-    "excluded_platforms": [
-      "PChome"
-    ]
+    "excluded_platforms": []
   }
 ]
