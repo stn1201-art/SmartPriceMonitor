@@ -5,7 +5,7 @@ from urllib.error import HTTPError
 ROOT=Path(__file__).parent
 PLATFORMS={'酷澎':'tw.coupang.com','momo':'momoshop.com.tw','PChome':'pchome.com.tw','Costco':'costco.com.tw','iHerb':'iherb.com'}
 def request(url, data=None, headers=None):
-    req=urllib.request.Request(url,data=data,headers={'User-Agent':'SmartPriceMonitor/1.13',**(headers or {})})
+    req=urllib.request.Request(url,data=data,headers={'User-Agent':'SmartPriceMonitor/1.14',**(headers or {})})
     with urllib.request.urlopen(req,timeout=25) as r: return r.read().decode('utf-8')
 def costco_price(url):
     from playwright.sync_api import sync_playwright
@@ -62,8 +62,9 @@ def browser_product_html(url, platform):
         try:
             page = browser.new_page(locale='zh-TW')
             response = page.goto(url, wait_until='domcontentloaded', timeout=45000)
+            print(f'{platform} Playwright: HTTP={response.status if response else None}; host={urlparse(page.url).hostname}; title={page.title()[:120]!r}', flush=True)
             if response and response.status >= 400:
-                raise ValueError(f'{platform} HTTP {response.status}')
+                raise ValueError(f'{platform} Playwright HTTP {response.status}')
             domain = PLATFORMS[platform]
             host = urlparse(page.url).hostname or ''
             if not (host == domain or host.endswith('.'+domain)):
@@ -144,7 +145,7 @@ def fallback_discover(query, platform):
             out.append({'url':u,'title':row.get('title','')})
     return out[:12]
 
-# V1.13: search discovery only; search snippets are never confirmed prices.
+# V1.14: search discovery only; search snippets are never confirmed prices.
 SERP_LIMIT = 200
 SERP_PLATFORMS = {'酷澎', 'momo', 'iHerb'}
 
@@ -197,6 +198,12 @@ def exact_match(item, title):
     if not re.search(r'(?<!\d)72(?:包|入)(?!\d)',t): return False
     if re.search(r'(?:24|48)(?:包|入)|任選|混搭|二手|空盒',t): return False
     return True
+
+def retry_allowed(record, item, platform, now):
+    if not blocked_until(record, now): return True
+    marker = item.get('retry_requests', {}).get(platform)
+    # Manual requests never override a retailer 403/429 cooldown.
+    return bool(marker and marker != record.get('retry_request_seen') and not re.search(r'HTTP (403|429)\b', str(record.get('error',''))))
 
 def blocked_until(record, now):
     try:
@@ -259,9 +266,9 @@ def cross(item,s,now,budget,checkpoint):
         by=r.setdefault('by_url',{}); values={}; failed=[]
         for url in urls:
             rec=by.setdefault(url,{'history':list(r.get('history',[])) if r.get('url')==url else []})
-            if blocked_until(rec,now) and not (platform in ('酷澎','momo') and rec.get('retry_version') != '1.13' and '403' in rec.get('error','')):
+            if not retry_allowed(rec,item,platform,now):
                 failed.append((rec.get('error') or '暫停查價') + '；下次重試 UTC ' + rec['retry_after']); continue
-            rec['retry_version']='1.13'
+            rec['retry_request_seen']=item.get('retry_requests',{}).get(platform)
             try:
                 p=price(url,platform); h=rec['history']; old=h[-1]['price'] if h else None
                 h.append({'time':now,'price':p}); rec['history']=h[-1500:]; rec['error']=None; rec.pop('retry_after',None); values[url]=p
@@ -289,7 +296,7 @@ def run():
         tmp=path.with_suffix('.tmp')
         tmp.write_text(json.dumps(state,ensure_ascii=False,indent=2))
         tmp.replace(path)
-    state['__version__']='1.13'
+    state['__version__']='1.14'
     for item in config:
         key=item['id']; s=state.setdefault(key,{'history':[],'events':[]}); s['checked']=now
         if item.get('mode')=='cross' or isinstance(item.get('offers'),dict) or item.get('platform')=='跨平台':
@@ -305,10 +312,11 @@ def run():
         else:
             try:
                 if not item.get('url'): raise ValueError('單平台商品缺少網址；請確認清單 mode 與 offers 欄位')
-                if blocked_until(s,now):
+                if not retry_allowed(s,item,item['platform'],now):
                     print(f"{item['name']}: 暫停查價，UTC {s['retry_after']} 後重試", flush=True)
                     continue
-                p=price(item['url'],item['platform']); h=s['history']; old=h[-1]['price'] if h else None; h.append({'time':now,'price':p}); s['history']=h[-1500:]; s['error']=None; print(f"{item['name']}: NT${p:g}, previous={old}", flush=True)
+                s['retry_request_seen']=item.get('retry_requests',{}).get(item['platform'])
+                p=price(item['url'],item['platform']); h=s['history']; old=h[-1]['price'] if h else None; h.append({'time':now,'price':p}); s['history']=h[-1500:]; s['error']=None; s.pop('retry_after',None); print(f"{item['name']}: NT${p:g}, previous={old}", flush=True)
                 if old is not None and p < old:
                     msg=f"{item['name']}｜{item['platform']}\n現價 NT${p:g}，前次 NT${old:g}\n降價 NT${old-p:g}（{(old-p)/old*100:.2f}%）\n{item['url']}"
                     s['events'].append({'time':now,'message':msg}); s['pending']=msg
