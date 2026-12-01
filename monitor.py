@@ -5,7 +5,7 @@ from urllib.error import HTTPError
 ROOT=Path(__file__).parent
 PLATFORMS={'酷澎':'tw.coupang.com','momo':'momoshop.com.tw','PChome':'pchome.com.tw','Costco':'costco.com.tw','iHerb':'iherb.com'}
 def request(url, data=None, headers=None):
-    req=urllib.request.Request(url,data=data,headers={'User-Agent':'SmartPriceMonitor/1.14',**(headers or {})})
+    req=urllib.request.Request(url,data=data,headers={'User-Agent':'SmartPriceMonitor/1.15',**(headers or {})})
     with urllib.request.urlopen(req,timeout=25) as r: return r.read().decode('utf-8')
 def costco_price(url):
     from playwright.sync_api import sync_playwright
@@ -77,9 +77,20 @@ def browser_product_html(url, platform):
         finally:
             browser.close()
 
+LOCAL = {'酷澎','momo','iHerb'}
+LOCAL_RESULTS = {}
+def local_price(url):
+    row=LOCAL_RESULTS.get(url,{})
+    try:
+        age=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(row['time'].replace('Z','+00:00'))).total_seconds()
+        p=float(row['price'])
+        if not 0<=age<=5400 or not 0<p<float('inf'): raise ValueError()
+        return p
+    except (KeyError,ValueError,TypeError): raise ValueError('等待本機有效查價（90分鐘內）')
 def price(url, platform):
     host=urlparse(url).hostname or ''; domain=PLATFORMS[platform]
     if urlparse(url).scheme!='https' or not (host==domain or host.endswith('.'+domain)): raise ValueError('網址與平台不符')
+    if platform in LOCAL: return local_price(url)
     if platform == "Costco": return costco_price(url)
     if platform in {"酷澎", "momo", "iHerb"}:
         page=browser_product_html(url, platform)
@@ -145,7 +156,7 @@ def fallback_discover(query, platform):
             out.append({'url':u,'title':row.get('title','')})
     return out[:12]
 
-# V1.14: search discovery only; search snippets are never confirmed prices.
+# V1.15: search discovery only; search snippets are never confirmed prices.
 SERP_LIMIT = 200
 SERP_PLATFORMS = {'酷澎', 'momo', 'iHerb'}
 
@@ -226,6 +237,9 @@ def cross(item,s,now,budget,checkpoint):
             r.update(error='使用者確認未販售', success_count=0, offer_count=0)
             continue
         urls=list(dict.fromkeys(u for u in ([raw] if isinstance(raw,str) else raw if isinstance(raw,list) else []) if isinstance(u,str) and u))[:8]
+        if not urls and platform in LOCAL:
+            r.update(error='請填入已確認的商品網址供本機監控',success_count=0,offer_count=0)
+            continue
         if not urls:
             queries=search_queries(item); query=queries[0]
             attempts=s.setdefault('search_attempts',{})
@@ -266,7 +280,7 @@ def cross(item,s,now,budget,checkpoint):
         by=r.setdefault('by_url',{}); values={}; failed=[]
         for url in urls:
             rec=by.setdefault(url,{'history':list(r.get('history',[])) if r.get('url')==url else []})
-            if not retry_allowed(rec,item,platform,now):
+            if platform not in LOCAL and not retry_allowed(rec,item,platform,now):
                 failed.append((rec.get('error') or '暫停查價') + '；下次重試 UTC ' + rec['retry_after']); continue
             rec['retry_request_seen']=item.get('retry_requests',{}).get(platform)
             try:
@@ -287,6 +301,9 @@ def cross(item,s,now,budget,checkpoint):
                 msg=f"{item['name']}｜{platform} 降價至本次成功查價最低價\nNT${old:g} → NT${p:g}（比較 {len(current)}/{sum(k not in item.get('excluded_platforms',[]) for k in PLATFORMS)} 平台，不含未知運費）\n{url}"
                 s['events'].append({'time':now,'message':msg}); s['pending']=msg; break
 def run():
+    global LOCAL_RESULTS
+    try: LOCAL_RESULTS=json.loads((ROOT/'local_prices.json').read_text())
+    except (OSError,ValueError): LOCAL_RESULTS={}
     config=json.loads((ROOT/'watchlist.json').read_text()); path=ROOT/'state.json'; state=json.loads(path.read_text()) if path.exists() else {}; now=datetime.datetime.now(datetime.timezone.utc).isoformat()
     # Shared across all watched products; persisted in the existing state.json.
     month=now[:7]
@@ -296,7 +313,7 @@ def run():
         tmp=path.with_suffix('.tmp')
         tmp.write_text(json.dumps(state,ensure_ascii=False,indent=2))
         tmp.replace(path)
-    state['__version__']='1.14'
+    state['__version__']='1.15'
     for item in config:
         key=item['id']; s=state.setdefault(key,{'history':[],'events':[]}); s['checked']=now
         if item.get('mode')=='cross' or isinstance(item.get('offers'),dict) or item.get('platform')=='跨平台':
@@ -312,7 +329,7 @@ def run():
         else:
             try:
                 if not item.get('url'): raise ValueError('單平台商品缺少網址；請確認清單 mode 與 offers 欄位')
-                if not retry_allowed(s,item,item['platform'],now):
+                if item['platform'] not in LOCAL and not retry_allowed(s,item,item['platform'],now):
                     print(f"{item['name']}: 暫停查價，UTC {s['retry_after']} 後重試", flush=True)
                     continue
                 s['retry_request_seen']=item.get('retry_requests',{}).get(item['platform'])
