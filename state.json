@@ -164,10 +164,14 @@
       {
         "time": "2026-12-01T13:34:14.611719+00:00",
         "price": 1085.0
+      },
+      {
+        "time": "2026-12-01T15:21:21.209790+00:00",
+        "price": 1085.0
       }
     ],
     "events": [],
-    "checked": "2026-12-01T13:34:14.611719+00:00",
+    "checked": "2026-12-01T15:21:21.209790+00:00",
     "error": null,
     "retry_request_seen": null
   },
@@ -328,10 +332,14 @@
       {
         "time": "2026-12-01T13:34:14.611719+00:00",
         "price": 549.0
+      },
+      {
+        "time": "2026-12-01T15:21:21.209790+00:00",
+        "price": 549.0
       }
     ],
     "events": [],
-    "checked": "2026-12-01T13:34:14.611719+00:00",
+    "checked": "2026-12-01T15:21:21.209790+00:00",
     "error": null,
     "retry_request_seen": null
   },
@@ -1082,7 +1090,7 @@
   "3c73d089-dc3d-42c7-a9e6-7088afe0169c": {
     "history": [],
     "events": [],
-    "checked": "2026-12-01T13:34:14.611719+00:00",
+    "checked": "2026-12-01T15:21:21.209790+00:00",
     "platforms": {
       "酷澎": {
         "history": [],
@@ -1104,19 +1112,30 @@
         "offer_count": 0
       },
       "momo": {
-        "history": [],
+        "history": [
+          {
+            "time": "2026-12-01T15:21:21.209790+00:00",
+            "price": 1268.0
+          }
+        ],
         "suggested": [],
-        "success_count": 0,
+        "success_count": 1,
         "offer_count": 1,
-        "error": "momo HTTP 403；下次重試 UTC 2026-12-02T04:48:56.592681+00:00",
+        "error": null,
         "by_url": {
           "https://www.momoshop.com.tw/TP/TP0001342/goodsDetail/TP00013420000382?srsltid=AY6E960ftDyRNZh_kSdSItJ9A0qeqoBXhpXlrEEj7nUP-cwkWtj9G53c": {
-            "history": [],
-            "error": "momo HTTP 403",
-            "retry_after": "2026-12-02T04:48:56.592681+00:00",
-            "retry_version": "1.13"
+            "history": [
+              {
+                "time": "2026-12-01T15:21:21.209790+00:00",
+                "price": 1268.0
+              }
+            ],
+            "error": null,
+            "retry_version": "1.13",
+            "retry_request_seen": null
           }
-        }
+        },
+        "url": "https://www.momoshop.com.tw/TP/TP0001342/goodsDetail/TP00013420000382?srsltid=AY6E960ftDyRNZh_kSdSItJ9A0qeqoBXhpXlrEEj7nUP-cwkWtj9G53c"
       },
       "PChome": {
         "history": [
@@ -1154,6 +1173,10 @@
           },
           {
             "time": "2026-12-01T13:34:14.611719+00:00",
+            "price": 1580.0
+          },
+          {
+            "time": "2026-12-01T15:21:21.209790+00:00",
             "price": 1580.0
           }
         ],
@@ -1198,6 +1221,10 @@
               },
               {
                 "time": "2026-12-01T13:34:14.611719+00:00",
+                "price": 1580.0
+              },
+              {
+                "time": "2026-12-01T15:21:21.209790+00:00",
                 "price": 1580.0
               }
             ],
@@ -1289,6 +1316,10 @@
           {
             "time": "2026-12-01T13:34:14.611719+00:00",
             "price": 1085.0
+          },
+          {
+            "time": "2026-12-01T15:21:21.209790+00:00",
+            "price": 1085.0
           }
         ],
         "suggested": [],
@@ -1373,6 +1404,10 @@
               },
               {
                 "time": "2026-12-01T13:34:14.611719+00:00",
+                "price": 1085.0
+              },
+              {
+                "time": "2026-12-01T15:21:21.209790+00:00",
                 "price": 1085.0
               }
             ],
@@ -1591,10 +1626,12 @@
       }
     },
     "current": {
+      "momo": 1268.0,
       "PChome": 1580.0,
       "Costco": 1085.0
     },
     "winners": {
+      "momo": "https://www.momoshop.com.tw/TP/TP0001342/goodsDetail/TP00013420000382?srsltid=AY6E960ftDyRNZh_kSdSItJ9A0qeqoBXhpXlrEEj7nUP-cwkWtj9G53c",
       "PChome": "https://24h.pchome.com.tw/prod/DAAG4E-A900GRKVX",
       "Costco": "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999"
     },
@@ -1603,21 +1640,31 @@
       "Costco": {
         "price": 1085.0,
         "url": "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999",
-        "time": "2026-12-01T13:34:14.611719+00:00"
+        "time": "2026-12-01T15:21:21.209790+00:00"
       },
       "PChome": {
         "price": 1580.0,
         "url": "https://24h.pchome.com.tw/prod/DAAG4E-A900GRKVX",
-        "time": "2026-12-01T13:34:14.611719+00:00"
+        "time": "2026-12-01T15:21:21.209790+00:00"
+      },
+      "momo": {
+        "price": 1268.0,
+        "url": "https://www.momoshop.com.tw/TP/TP0001342/goodsDetail/TP00013420000382?srsltid=AY6E960ftDyRNZh_kSdSItJ9A0qeqoBXhpXlrEEj7nUP-cwkWtj9G53c",
+        "time": "2026-12-01T15:21:21.209790+00:00"
       }
     }
   },
-  "__version__": "1.14",
+  "__version__": "1.15",
   "b2133cc4-d1e1-49aa-bcbf-5fa51f43542e": {
-    "history": [],
+    "history": [
+      {
+        "time": "2026-12-01T15:21:21.209790+00:00",
+        "price": 1388.0
+      }
+    ],
     "events": [],
-    "checked": "2026-12-01T13:34:14.611719+00:00",
-    "error": "酷澎 HTTP 403",
-    "retry_after": "2026-12-02T04:48:56.592681+00:00"
+    "checked": "2026-12-01T15:21:21.209790+00:00",
+    "error": null,
+    "retry_request_seen": null
   }
 }
