@@ -33,7 +33,8 @@
       ]
     },
     "excluded_platforms": [
-      "酷澎"
+      "酷澎",
+      "iHerb"
     ]
   },
   {
