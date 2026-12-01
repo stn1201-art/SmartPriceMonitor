@@ -128,10 +128,14 @@
       {
         "time": "2026-12-01T01:40:03.231828+00:00",
         "price": 1085.0
+      },
+      {
+        "time": "2026-12-01T03:39:37.109841+00:00",
+        "price": 1085.0
       }
     ],
     "events": [],
-    "checked": "2026-12-01T01:40:03.231828+00:00",
+    "checked": "2026-12-01T03:39:37.109841+00:00",
     "error": null
   },
   "e82434da-6e63-468d-8acd-85f92d99ca2d": {
@@ -255,10 +259,14 @@
       {
         "time": "2026-12-01T01:40:03.231828+00:00",
         "price": 549.0
+      },
+      {
+        "time": "2026-12-01T03:39:37.109841+00:00",
+        "price": 549.0
       }
     ],
     "events": [],
-    "checked": "2026-12-01T01:40:03.231828+00:00",
+    "checked": "2026-12-01T03:39:37.109841+00:00",
     "error": null
   },
   "a942e4f5-c73e-4773-acc1-6f4a75335ae9": {
@@ -1008,7 +1016,7 @@
   "3c73d089-dc3d-42c7-a9e6-7088afe0169c": {
     "history": [],
     "events": [],
-    "checked": "2026-12-01T01:40:03.231828+00:00",
+    "checked": "2026-12-01T03:39:37.109841+00:00",
     "platforms": {
       "酷澎": {
         "history": [],
@@ -1044,11 +1052,28 @@
         }
       },
       "PChome": {
-        "history": [],
+        "history": [
+          {
+            "time": "2026-12-01T03:39:37.109841+00:00",
+            "price": 1580.0
+          }
+        ],
         "suggested": [],
-        "success_count": 0,
-        "offer_count": 0,
-        "error": "沒有可安全自動比對的商品；請確認候選網址"
+        "success_count": 1,
+        "offer_count": 1,
+        "error": null,
+        "by_url": {
+          "https://24h.pchome.com.tw/prod/DAAG4E-A900GRKVX": {
+            "history": [
+              {
+                "time": "2026-12-01T03:39:37.109841+00:00",
+                "price": 1580.0
+              }
+            ],
+            "error": null
+          }
+        },
+        "url": "https://24h.pchome.com.tw/prod/DAAG4E-A900GRKVX"
       },
       "Costco": {
         "history": [
@@ -1094,6 +1119,10 @@
           },
           {
             "time": "2026-12-01T01:40:03.231828+00:00",
+            "price": 1085.0
+          },
+          {
+            "time": "2026-12-01T03:39:37.109841+00:00",
             "price": 1085.0
           }
         ],
@@ -1143,6 +1172,10 @@
               },
               {
                 "time": "2026-12-01T01:40:03.231828+00:00",
+                "price": 1085.0
+              },
+              {
+                "time": "2026-12-01T03:39:37.109841+00:00",
                 "price": 1085.0
               }
             ],
@@ -1359,9 +1392,11 @@
       }
     },
     "current": {
+      "PChome": 1580.0,
       "Costco": 1085.0
     },
     "winners": {
+      "PChome": "https://24h.pchome.com.tw/prod/DAAG4E-A900GRKVX",
       "Costco": "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999"
     },
     "error": null,
@@ -1369,7 +1404,12 @@
       "Costco": {
         "price": 1085.0,
         "url": "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999",
-        "time": "2026-12-01T01:40:03.231828+00:00"
+        "time": "2026-12-01T03:39:37.109841+00:00"
+      },
+      "PChome": {
+        "price": 1580.0,
+        "url": "https://24h.pchome.com.tw/prod/DAAG4E-A900GRKVX",
+        "time": "2026-12-01T03:39:37.109841+00:00"
       }
     }
   }
