@@ -176,10 +176,14 @@
       {
         "time": "2026-12-01T15:47:47.687894+00:00",
         "price": 1085.0
+      },
+      {
+        "time": "2026-12-01T18:00:12.988056+00:00",
+        "price": 1085.0
       }
     ],
     "events": [],
-    "checked": "2026-12-01T15:47:47.687894+00:00",
+    "checked": "2026-12-01T18:00:12.988056+00:00",
     "error": null,
     "retry_request_seen": null
   },
@@ -352,10 +356,14 @@
       {
         "time": "2026-12-01T15:47:47.687894+00:00",
         "price": 549.0
+      },
+      {
+        "time": "2026-12-01T18:00:12.988056+00:00",
+        "price": 549.0
       }
     ],
     "events": [],
-    "checked": "2026-12-01T15:47:47.687894+00:00",
+    "checked": "2026-12-01T18:00:12.988056+00:00",
     "error": null,
     "retry_request_seen": null
   },
@@ -1106,7 +1114,7 @@
   "3c73d089-dc3d-42c7-a9e6-7088afe0169c": {
     "history": [],
     "events": [],
-    "checked": "2026-12-01T15:47:47.687894+00:00",
+    "checked": "2026-12-01T18:00:12.988056+00:00",
     "platforms": {
       "酷澎": {
         "history": [],
@@ -1140,6 +1148,10 @@
           {
             "time": "2026-12-01T15:47:47.687894+00:00",
             "price": 1268.0
+          },
+          {
+            "time": "2026-12-01T18:00:12.988056+00:00",
+            "price": 1268.0
           }
         ],
         "suggested": [],
@@ -1159,6 +1171,10 @@
               },
               {
                 "time": "2026-12-01T15:47:47.687894+00:00",
+                "price": 1268.0
+              },
+              {
+                "time": "2026-12-01T18:00:12.988056+00:00",
                 "price": 1268.0
               }
             ],
@@ -1218,6 +1234,10 @@
           {
             "time": "2026-12-01T15:47:47.687894+00:00",
             "price": 1580.0
+          },
+          {
+            "time": "2026-12-01T18:00:12.988056+00:00",
+            "price": 1580.0
           }
         ],
         "suggested": [],
@@ -1273,6 +1293,10 @@
               },
               {
                 "time": "2026-12-01T15:47:47.687894+00:00",
+                "price": 1580.0
+              },
+              {
+                "time": "2026-12-01T18:00:12.988056+00:00",
                 "price": 1580.0
               }
             ],
@@ -1376,6 +1400,10 @@
           {
             "time": "2026-12-01T15:47:47.687894+00:00",
             "price": 1085.0
+          },
+          {
+            "time": "2026-12-01T18:00:12.988056+00:00",
+            "price": 1085.0
           }
         ],
         "suggested": [],
@@ -1472,6 +1500,10 @@
               },
               {
                 "time": "2026-12-01T15:47:47.687894+00:00",
+                "price": 1085.0
+              },
+              {
+                "time": "2026-12-01T18:00:12.988056+00:00",
                 "price": 1085.0
               }
             ],
@@ -1704,17 +1736,17 @@
       "Costco": {
         "price": 1085.0,
         "url": "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999",
-        "time": "2026-12-01T15:47:47.687894+00:00"
+        "time": "2026-12-01T18:00:12.988056+00:00"
       },
       "PChome": {
         "price": 1580.0,
         "url": "https://24h.pchome.com.tw/prod/DAAG4E-A900GRKVX",
-        "time": "2026-12-01T15:47:47.687894+00:00"
+        "time": "2026-12-01T18:00:12.988056+00:00"
       },
       "momo": {
         "price": 1268.0,
         "url": "https://www.momoshop.com.tw/TP/TP0001342/goodsDetail/TP00013420000382?srsltid=AY6E960ftDyRNZh_kSdSItJ9A0qeqoBXhpXlrEEj7nUP-cwkWtj9G53c",
-        "time": "2026-12-01T15:47:47.687894+00:00"
+        "time": "2026-12-01T18:00:12.988056+00:00"
       }
     }
   },
@@ -1732,11 +1764,189 @@
       {
         "time": "2026-12-01T15:47:47.687894+00:00",
         "price": 1388.0
+      },
+      {
+        "time": "2026-12-01T18:00:12.988056+00:00",
+        "price": 1388.0
       }
     ],
     "events": [],
-    "checked": "2026-12-01T15:47:47.687894+00:00",
+    "checked": "2026-12-01T18:00:12.988056+00:00",
     "error": null,
     "retry_request_seen": null
+  },
+  "76cd4dbd-427a-4f27-8a08-4c6f85e63ba1": {
+    "history": [],
+    "events": [],
+    "checked": "2026-12-01T18:00:12.988056+00:00",
+    "platforms": {
+      "酷澎": {
+        "history": [],
+        "suggested": [],
+        "by_url": {
+          "https://www.tw.coupang.com/products/TheraBreath-%E5%87%B1%E6%96%AF%E5%8D%9A%E5%A3%AB-%E6%BC%B1%E5%8F%A3%E6%B0%B4-473ml-2%E5%85%A5%E7%B5%84-%E5%8F%B0%E7%81%A3%E7%B8%BD%E4%BB%A3%E7%90%86-709564202500133?itemId=709564202516517&vendorItemId=709564202532887&q=%E5%87%B1%E6%96%AF%E5%8D%9A%E5%A3%AB%E6%BC%B1%E5%8F%A3%E6%B0%B4+1L&searchId=50f6a6d63239642&sourceType=search&rank=1&itemsCount=60&searchRank=1&traceId=mx4wb4v4": {
+            "history": [],
+            "retry_request_seen": null,
+            "error": "等待本機有效查價（90分鐘內）"
+          }
+        },
+        "error": "等待本機有效查價（90分鐘內）",
+        "success_count": 0,
+        "offer_count": 1
+      },
+      "momo": {
+        "history": [
+          {
+            "time": "2026-12-01T18:00:12.988056+00:00",
+            "price": 1097.0
+          }
+        ],
+        "suggested": [],
+        "by_url": {
+          "https://www.momoshop.com.tw/product/15704646?Area=search&mdiv=403&oid=1_7&cid=index&kw=%E5%87%B1%E6%96%AF%E5%8D%9A%E5%A3%AB%E6%BC%B1%E5%8F%A3%E6%B0%B4+1L&ecTagNos=": {
+            "history": [
+              {
+                "time": "2026-12-01T18:00:12.988056+00:00",
+                "price": 1097.0
+              }
+            ],
+            "retry_request_seen": null,
+            "error": null
+          }
+        },
+        "error": null,
+        "url": "https://www.momoshop.com.tw/product/15704646?Area=search&mdiv=403&oid=1_7&cid=index&kw=%E5%87%B1%E6%96%AF%E5%8D%9A%E5%A3%AB%E6%BC%B1%E5%8F%A3%E6%B0%B4+1L&ecTagNos=",
+        "success_count": 1,
+        "offer_count": 1
+      },
+      "PChome": {
+        "history": [],
+        "suggested": [],
+        "success_count": 0,
+        "offer_count": 0,
+        "error": "沒有可安全自動比對的商品；請確認候選網址"
+      },
+      "Costco": {
+        "history": [],
+        "suggested": [],
+        "success_count": 0,
+        "offer_count": 0,
+        "error": "沒有可安全自動比對的商品；請確認候選網址"
+      },
+      "iHerb": {
+        "history": [],
+        "error": "請填入已確認的商品網址供本機監控",
+        "success_count": 0,
+        "offer_count": 0
+      }
+    },
+    "candidates": {
+      "PChome": [
+        {
+          "url": "https://24h.pchome.com.tw/prod/DAAL0P-A900JMLDY",
+          "title": "約12HR長效淨味潔口液,口感溫和無色防染潔齒水,薄荷護理終結壞口氣\n(2瓶超值組)美國TheraBreath凱斯博士-活氧配方清新口腔漱口水473ml/瓶(溫和薄荷/冰涼薄荷_2款可選)\n$2,399\n$4,000\nP幣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/DAAL0P-A900JMLDK",
+          "title": "約12HR長效淨味潔口液,口感溫和無色防染潔齒水,薄荷護理終結壞口氣\n美國TheraBreath凱斯博士-活氧配方清新口腔漱口水473ml/瓶(溫和薄荷/冰涼薄荷_2款可選)\n$1,229\n$2,000\nP幣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/DAAL0P-A900KPLI7",
+          "title": "到貨通知我\n預購\n美國牙醫博士品牌\nTheraBreath 凱斯博士 溫和薄荷漱口水1公升*2入(美式賣場/美國牙醫博士品牌)\n$1,099\n$1,999\nP幣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/DAAL0P-A900KPLIB",
+          "title": "到貨通知我\n預購\n美國牙醫博士品牌\nTheraBreath 凱斯博士 溫和薄荷漱口水1公升*1入(美式賣場/美國牙醫博士品牌)\n$599\n$799\nP幣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/DAAL0P-A900KKVWO",
+          "title": "到貨通知我\nTheraBreath 凱斯博士任選 無酒精漱口水 473ml(溫和薄荷/冰涼薄荷/雨林薄荷)\n$428\n$690\nP幣"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/DAAL0P-A900KPLJH",
+          "title": "到貨通知我\n預購\n美國牙醫博士品牌\nTheraBreath 凱斯博士 溫和薄荷漱口水1公升*4入(美式賣場/美國牙醫博士品牌)\n$2,119\n$2,999\nP幣"
+        }
+      ],
+      "Costco": [
+        {
+          "url": "https://www.costco.com.tw/Televisions-Appliances/Small-Appliances/Electric-Toothbrushes-Water-Flossers/Oral-B-iO-GumCare-Rechargeable-Toothbrush-2-Handles-6-Brush-Heads/p/161458",
+          "title": "歐樂B iO GumCare 微震科技充電式電動牙刷 2握柄+6刷頭"
+        },
+        {
+          "url": "https://www.costco.com.tw/Televisions-Appliances/Kitchen-Appliances/Water-Dispensers-Water-Purification/Electrolux-Explore-7-Glass-Kettle-17-L-E7GK1-73BP/p/164155",
+          "title": "伊萊克斯 Explore 7 主廚系列 玻璃智能溫控電茶壺 1.7公升 E7GK1-73BP"
+        },
+        {
+          "url": "https://www.costco.com.tw/Health-Beauty/Personal-Care/Oral-Care/Okuchi-Mint-Mouth-Wash-11-ml-X-50-Pack/p/161852",
+          "title": "Okuchi 隨身包漱口水 薄荷 11毫升 X 50入"
+        },
+        {
+          "url": "https://www.costco.com.tw/Health-Beauty/Personal-Care/Oral-Care/Okuchi-Peach-Mouth-Wash-11-ml-X-50-Pack/p/161851",
+          "title": "Okuchi 隨身包漱口水 蜜桃 11毫升 X 50入"
+        },
+        {
+          "url": "https://www.costco.com.tw/Health-Beauty/Personal-Care/Oral-Care/Okuchi-Lemon-Mouth-Wash-11-ml-X-50-Pack/p/169877",
+          "title": "Okuchi 隨身包漱口水 檸檬 11毫升 X 50入"
+        },
+        {
+          "url": "https://www.costco.com.tw/Business-Delivery/Home-Kitchen/Bathroom/Listerine-Mouthwash-Natural-Green-Tea-100-ml-X-24-Pack/p/223178",
+          "title": "李施德霖 除菌漱口水綠茶 100毫升 X 24入"
+        },
+        {
+          "url": "https://www.costco.com.tw/p/241516",
+          "title": "李施德霖 全效護理無酒精漱口水 100毫升 X 48入"
+        },
+        {
+          "url": "https://www.costco.com.tw/Health-Beauty/Personal-Care/Oral-Care/CB12-White-Oral-Rinse-250-ml-X-6-Pack/p/151212",
+          "title": "CB12 White 淨味美白漱口水 250毫升 X 6入"
+        },
+        {
+          "url": "https://www.costco.com.tw/Health-Beauty/Home-Health-Care/Health-Accessories/Bausch-Lomb-Renu-Fresh-Multi-Purpose-Solution-1500-ml-500-ml-X-3-Bottle/p/999604",
+          "title": "博士倫 瑞霖水漾清新多效保養液 1500毫升 (500毫升 X 3瓶)"
+        },
+        {
+          "url": "https://www.costco.com.tw/Health-Beauty/Personal-Care/Oral-Care/Listerine-Total-Care-Zero-Alcohol-Free-Mouthwash-1000-ml-X-3-Pack-250-ml-X-1-Pack/p/141516",
+          "title": "李施德霖 全效護理漱口水 無酒精配方 1000毫升 X 3入 + 250毫升 X 1入"
+        },
+        {
+          "url": "https://www.costco.com.tw/Health-Beauty/Personal-Care/Oral-Care/Shallop-Pro-Care-Mouthwash-12-ml-X-90-Pack/p/157254",
+          "title": "刷樂 全效護理漱口水攜帶包 12毫升 X 90入"
+        },
+        {
+          "url": "https://www.costco.com.tw/Televisions-Appliances/Kitchen-Appliances/Water-Heaters/AO-Smith-24-L-Gas-Water-Heater/p/132077-B",
+          "title": "A.O.史密斯 24公升瓦斯熱水器"
+        }
+      ]
+    },
+    "search_errors": {
+      "PChome": null,
+      "Costco": null
+    },
+    "search_attempts": {
+      "PChome": {
+        "query": "凱斯博士漱口水 1L",
+        "time": "2026-12-01T18:00:12.988056+00:00",
+        "version": "1.13"
+      },
+      "Costco": {
+        "query": "凱斯博士漱口水 1L",
+        "time": "2026-12-01T18:00:12.988056+00:00",
+        "version": "1.13"
+      }
+    },
+    "last_known": {
+      "momo": {
+        "price": 1097.0,
+        "url": "https://www.momoshop.com.tw/product/15704646?Area=search&mdiv=403&oid=1_7&cid=index&kw=%E5%87%B1%E6%96%AF%E5%8D%9A%E5%A3%AB%E6%BC%B1%E5%8F%A3%E6%B0%B4+1L&ecTagNos=",
+        "time": "2026-12-01T18:00:12.988056+00:00"
+      }
+    },
+    "current": {
+      "momo": 1097.0
+    },
+    "winners": {
+      "momo": "https://www.momoshop.com.tw/product/15704646?Area=search&mdiv=403&oid=1_7&cid=index&kw=%E5%87%B1%E6%96%AF%E5%8D%9A%E5%A3%AB%E6%BC%B1%E5%8F%A3%E6%B0%B4+1L&ecTagNos="
+    },
+    "error": null
   }
 }
