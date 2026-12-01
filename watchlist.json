@@ -31,6 +31,9 @@
       "PChome": [
         "https://24h.pchome.com.tw/prod/DAAG4E-A900GRKVX"
       ]
-    }
+    },
+    "excluded_platforms": [
+      "酷澎"
+    ]
   }
 ]
