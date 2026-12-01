@@ -48,6 +48,9 @@
     "name": "凱斯博士漱口水",
     "spec": "1L",
     "mode": "cross",
-    "offers": {}
+    "offers": {},
+    "excluded_platforms": [
+      "PChome"
+    ]
   }
 ]
