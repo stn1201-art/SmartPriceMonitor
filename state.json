@@ -196,10 +196,14 @@
       {
         "time": "2026-12-02T02:00:49.408467+00:00",
         "price": 1085.0
+      },
+      {
+        "time": "2026-12-02T04:20:06.204774+00:00",
+        "price": 1085.0
       }
     ],
     "events": [],
-    "checked": "2026-12-02T02:00:49.408467+00:00",
+    "checked": "2026-12-02T04:20:06.204774+00:00",
     "error": null,
     "retry_request_seen": null
   },
@@ -392,10 +396,14 @@
       {
         "time": "2026-12-02T02:00:49.408467+00:00",
         "price": 549.0
+      },
+      {
+        "time": "2026-12-02T04:20:06.204774+00:00",
+        "price": 549.0
       }
     ],
     "events": [],
-    "checked": "2026-12-02T02:00:49.408467+00:00",
+    "checked": "2026-12-02T04:20:06.204774+00:00",
     "error": null,
     "retry_request_seen": null
   },
@@ -1146,7 +1154,7 @@
   "3c73d089-dc3d-42c7-a9e6-7088afe0169c": {
     "history": [],
     "events": [],
-    "checked": "2026-12-02T02:00:49.408467+00:00",
+    "checked": "2026-12-02T04:20:06.204774+00:00",
     "platforms": {
       "酷澎": {
         "history": [],
@@ -1184,12 +1192,16 @@
           {
             "time": "2026-12-01T18:00:12.988056+00:00",
             "price": 1268.0
+          },
+          {
+            "time": "2026-12-02T04:20:06.204774+00:00",
+            "price": 1268.0
           }
         ],
         "suggested": [],
-        "success_count": 0,
+        "success_count": 1,
         "offer_count": 1,
-        "error": "等待本機有效查價（90分鐘內）",
+        "error": null,
         "by_url": {
           "https://www.momoshop.com.tw/TP/TP0001342/goodsDetail/TP00013420000382?srsltid=AY6E960ftDyRNZh_kSdSItJ9A0qeqoBXhpXlrEEj7nUP-cwkWtj9G53c": {
             "history": [
@@ -1208,9 +1220,13 @@
               {
                 "time": "2026-12-01T18:00:12.988056+00:00",
                 "price": 1268.0
+              },
+              {
+                "time": "2026-12-02T04:20:06.204774+00:00",
+                "price": 1268.0
               }
             ],
-            "error": "等待本機有效查價（90分鐘內）",
+            "error": null,
             "retry_version": "1.13",
             "retry_request_seen": null
           }
@@ -1285,6 +1301,10 @@
           },
           {
             "time": "2026-12-02T02:00:49.408467+00:00",
+            "price": 1580.0
+          },
+          {
+            "time": "2026-12-02T04:20:06.204774+00:00",
             "price": 1580.0
           }
         ],
@@ -1361,6 +1381,10 @@
               },
               {
                 "time": "2026-12-02T02:00:49.408467+00:00",
+                "price": 1580.0
+              },
+              {
+                "time": "2026-12-02T04:20:06.204774+00:00",
                 "price": 1580.0
               }
             ],
@@ -1484,6 +1508,10 @@
           {
             "time": "2026-12-02T02:00:49.408467+00:00",
             "price": 1085.0
+          },
+          {
+            "time": "2026-12-02T04:20:06.204774+00:00",
+            "price": 1085.0
           }
         ],
         "suggested": [],
@@ -1600,6 +1628,10 @@
               },
               {
                 "time": "2026-12-02T02:00:49.408467+00:00",
+                "price": 1085.0
+              },
+              {
+                "time": "2026-12-02T04:20:06.204774+00:00",
                 "price": 1085.0
               }
             ],
@@ -1818,10 +1850,12 @@
       }
     },
     "current": {
+      "momo": 1268.0,
       "PChome": 1580.0,
       "Costco": 1085.0
     },
     "winners": {
+      "momo": "https://www.momoshop.com.tw/TP/TP0001342/goodsDetail/TP00013420000382?srsltid=AY6E960ftDyRNZh_kSdSItJ9A0qeqoBXhpXlrEEj7nUP-cwkWtj9G53c",
       "PChome": "https://24h.pchome.com.tw/prod/DAAG4E-A900GRKVX",
       "Costco": "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999"
     },
@@ -1830,17 +1864,17 @@
       "Costco": {
         "price": 1085.0,
         "url": "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999",
-        "time": "2026-12-02T02:00:49.408467+00:00"
+        "time": "2026-12-02T04:20:06.204774+00:00"
       },
       "PChome": {
         "price": 1580.0,
         "url": "https://24h.pchome.com.tw/prod/DAAG4E-A900GRKVX",
-        "time": "2026-12-02T02:00:49.408467+00:00"
+        "time": "2026-12-02T04:20:06.204774+00:00"
       },
       "momo": {
         "price": 1268.0,
         "url": "https://www.momoshop.com.tw/TP/TP0001342/goodsDetail/TP00013420000382?srsltid=AY6E960ftDyRNZh_kSdSItJ9A0qeqoBXhpXlrEEj7nUP-cwkWtj9G53c",
-        "time": "2026-12-01T18:00:12.988056+00:00"
+        "time": "2026-12-02T04:20:06.204774+00:00"
       }
     }
   },
@@ -1862,17 +1896,21 @@
       {
         "time": "2026-12-01T18:00:12.988056+00:00",
         "price": 1388.0
+      },
+      {
+        "time": "2026-12-02T04:20:06.204774+00:00",
+        "price": 1388.0
       }
     ],
     "events": [],
-    "checked": "2026-12-02T02:00:49.408467+00:00",
-    "error": "等待本機有效查價（90分鐘內）",
+    "checked": "2026-12-02T04:20:06.204774+00:00",
+    "error": null,
     "retry_request_seen": null
   },
   "76cd4dbd-427a-4f27-8a08-4c6f85e63ba1": {
     "history": [],
     "events": [],
-    "checked": "2026-12-02T02:00:49.408467+00:00",
+    "checked": "2026-12-02T04:20:06.204774+00:00",
     "platforms": {
       "酷澎": {
         "history": [],
