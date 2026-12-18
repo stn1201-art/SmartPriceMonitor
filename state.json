@@ -1312,10 +1312,14 @@
       {
         "time": "2026-12-18T06:56:04.939975+00:00",
         "price": 1085.0
+      },
+      {
+        "time": "2026-12-18T08:00:43.205832+00:00",
+        "price": 1085.0
       }
     ],
     "events": [],
-    "checked": "2026-12-18T06:56:04.939975+00:00",
+    "checked": "2026-12-18T08:00:43.205832+00:00",
     "error": null,
     "retry_request_seen": null
   },
@@ -2624,10 +2628,14 @@
       {
         "time": "2026-12-18T06:56:04.939975+00:00",
         "price": 689.0
+      },
+      {
+        "time": "2026-12-18T08:00:43.205832+00:00",
+        "price": 689.0
       }
     ],
     "events": [],
-    "checked": "2026-12-18T06:56:04.939975+00:00",
+    "checked": "2026-12-18T08:00:43.205832+00:00",
     "error": null,
     "retry_request_seen": null
   },
@@ -3378,7 +3386,7 @@
   "3c73d089-dc3d-42c7-a9e6-7088afe0169c": {
     "history": [],
     "events": [],
-    "checked": "2026-12-18T06:56:04.939975+00:00",
+    "checked": "2026-12-18T08:00:43.205832+00:00",
     "platforms": {
       "酷澎": {
         "history": [],
@@ -4725,9 +4733,9 @@
           }
         ],
         "suggested": [],
-        "success_count": 1,
+        "success_count": 0,
         "offer_count": 1,
-        "error": null,
+        "error": "The read operation timed out",
         "by_url": {
           "https://24h.pchome.com.tw/prod/DAAG4E-A900GRKVX": {
             "history": [
@@ -5916,7 +5924,7 @@
                 "price": 1580.0
               }
             ],
-            "error": null,
+            "error": "The read operation timed out",
             "retry_version": "1.13",
             "retry_request_seen": null
           }
@@ -7152,6 +7160,10 @@
           {
             "time": "2026-12-18T06:56:04.939975+00:00",
             "price": 1085.0
+          },
+          {
+            "time": "2026-12-18T08:00:43.205832+00:00",
+            "price": 1085.0
           }
         ],
         "suggested": [],
@@ -8385,6 +8397,10 @@
               {
                 "time": "2026-12-18T06:56:04.939975+00:00",
                 "price": 1085.0
+              },
+              {
+                "time": "2026-12-18T08:00:43.205832+00:00",
+                "price": 1085.0
               }
             ],
             "error": null,
@@ -8602,11 +8618,9 @@
       }
     },
     "current": {
-      "PChome": 1580.0,
       "Costco": 1085.0
     },
     "winners": {
-      "PChome": "https://24h.pchome.com.tw/prod/DAAG4E-A900GRKVX",
       "Costco": "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999"
     },
     "error": null,
@@ -8614,7 +8628,7 @@
       "Costco": {
         "price": 1085.0,
         "url": "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999",
-        "time": "2026-12-18T06:56:04.939975+00:00"
+        "time": "2026-12-18T08:00:43.205832+00:00"
       },
       "PChome": {
         "price": 1580.0,
@@ -8693,14 +8707,14 @@
       }
     ],
     "events": [],
-    "checked": "2026-12-18T06:56:04.939975+00:00",
+    "checked": "2026-12-18T08:00:43.205832+00:00",
     "error": "等待本機有效查價（90分鐘內）",
     "retry_request_seen": null
   },
   "76cd4dbd-427a-4f27-8a08-4c6f85e63ba1": {
     "history": [],
     "events": [],
-    "checked": "2026-12-18T06:56:04.939975+00:00",
+    "checked": "2026-12-18T08:00:43.205832+00:00",
     "platforms": {
       "酷澎": {
         "history": [
