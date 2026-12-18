@@ -1296,10 +1296,14 @@
       {
         "time": "2026-12-18T02:46:36.766654+00:00",
         "price": 1085.0
+      },
+      {
+        "time": "2026-12-18T03:45:53.024673+00:00",
+        "price": 1085.0
       }
     ],
     "events": [],
-    "checked": "2026-12-18T02:46:36.766654+00:00",
+    "checked": "2026-12-18T03:45:53.024673+00:00",
     "error": null,
     "retry_request_seen": null
   },
@@ -2592,10 +2596,14 @@
       {
         "time": "2026-12-18T02:46:36.766654+00:00",
         "price": 689.0
+      },
+      {
+        "time": "2026-12-18T03:45:53.024673+00:00",
+        "price": 689.0
       }
     ],
     "events": [],
-    "checked": "2026-12-18T02:46:36.766654+00:00",
+    "checked": "2026-12-18T03:45:53.024673+00:00",
     "error": null,
     "retry_request_seen": null
   },
@@ -3346,7 +3354,7 @@
   "3c73d089-dc3d-42c7-a9e6-7088afe0169c": {
     "history": [],
     "events": [],
-    "checked": "2026-12-18T02:46:36.766654+00:00",
+    "checked": "2026-12-18T03:45:53.024673+00:00",
     "platforms": {
       "酷澎": {
         "history": [],
@@ -4674,6 +4682,10 @@
           {
             "time": "2026-12-18T02:46:36.766654+00:00",
             "price": 1580.0
+          },
+          {
+            "time": "2026-12-18T03:45:53.024673+00:00",
+            "price": 1580.0
           }
         ],
         "suggested": [],
@@ -5849,6 +5861,10 @@
               },
               {
                 "time": "2026-12-18T02:46:36.766654+00:00",
+                "price": 1580.0
+              },
+              {
+                "time": "2026-12-18T03:45:53.024673+00:00",
                 "price": 1580.0
               }
             ],
@@ -7072,6 +7088,10 @@
           {
             "time": "2026-12-18T02:46:36.766654+00:00",
             "price": 1085.0
+          },
+          {
+            "time": "2026-12-18T03:45:53.024673+00:00",
+            "price": 1085.0
           }
         ],
         "suggested": [],
@@ -8289,6 +8309,10 @@
               {
                 "time": "2026-12-18T02:46:36.766654+00:00",
                 "price": 1085.0
+              },
+              {
+                "time": "2026-12-18T03:45:53.024673+00:00",
+                "price": 1085.0
               }
             ],
             "error": null,
@@ -8518,12 +8542,12 @@
       "Costco": {
         "price": 1085.0,
         "url": "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999",
-        "time": "2026-12-18T02:46:36.766654+00:00"
+        "time": "2026-12-18T03:45:53.024673+00:00"
       },
       "PChome": {
         "price": 1580.0,
         "url": "https://24h.pchome.com.tw/prod/DAAG4E-A900GRKVX",
-        "time": "2026-12-18T02:46:36.766654+00:00"
+        "time": "2026-12-18T03:45:53.024673+00:00"
       },
       "momo": {
         "price": 1268.0,
@@ -8597,14 +8621,14 @@
       }
     ],
     "events": [],
-    "checked": "2026-12-18T02:46:36.766654+00:00",
+    "checked": "2026-12-18T03:45:53.024673+00:00",
     "error": "等待本機有效查價（90分鐘內）",
     "retry_request_seen": null
   },
   "76cd4dbd-427a-4f27-8a08-4c6f85e63ba1": {
     "history": [],
     "events": [],
-    "checked": "2026-12-18T02:46:36.766654+00:00",
+    "checked": "2026-12-18T03:45:53.024673+00:00",
     "platforms": {
       "酷澎": {
         "history": [
@@ -8681,27 +8705,27 @@
       "PChome": [
         {
           "url": "https://24h.pchome.com.tw/prod/DAAL0P-A900KPLJH",
-          "title": "預購\n美國牙醫博士品牌\nTheraBreath 凱斯博士 溫和薄荷漱口水1公升*4入(美式賣場/美國牙醫博士品牌)\n(1)\n$2,119\n$2,999\nP幣"
+          "title": "預購\n美國牙醫博士品牌\nTheraBreath 凱斯博士 溫和薄荷漱口水1公升*4入(美式賣場/美國牙醫博士品牌)\n(1)\n$2,119\n$2,999"
         },
         {
           "url": "https://24h.pchome.com.tw/prod/DAAL0P-A900JMLDK",
-          "title": "約12HR長效淨味潔口液,口感溫和無色防染潔齒水,薄荷護理終結壞口氣\n美國TheraBreath凱斯博士-活氧配方清新口腔漱口水473ml/瓶(溫和薄荷/冰涼薄荷_2款可選)\n$1,229\n$2,000\nP幣"
+          "title": "約12HR長效淨味潔口液,口感溫和無色防染潔齒水,薄荷護理終結壞口氣\n美國TheraBreath凱斯博士-活氧配方清新口腔漱口水473ml/瓶(溫和薄荷/冰涼薄荷_2款可選)\n$1,229\n$2,000"
         },
         {
           "url": "https://24h.pchome.com.tw/prod/DAAL0P-A900JMLDY",
-          "title": "約12HR長效淨味潔口液,口感溫和無色防染潔齒水,薄荷護理終結壞口氣\n(2瓶超值組)美國TheraBreath凱斯博士-活氧配方清新口腔漱口水473ml/瓶(溫和薄荷/冰涼薄荷_2款可選)\n$2,399\n$4,000\nP幣"
-        },
-        {
-          "url": "https://24h.pchome.com.tw/prod/DAAL0P-A900KPLIB",
-          "title": "到貨通知我\n預購\n美國牙醫博士品牌\nTheraBreath 凱斯博士 溫和薄荷漱口水1公升*1入(美式賣場/美國牙醫博士品牌)\n(4)\n$599\n$799\nP幣"
+          "title": "約12HR長效淨味潔口液,口感溫和無色防染潔齒水,薄荷護理終結壞口氣\n(2瓶超值組)美國TheraBreath凱斯博士-活氧配方清新口腔漱口水473ml/瓶(溫和薄荷/冰涼薄荷_2款可選)\n$2,399\n$4,000"
         },
         {
           "url": "https://24h.pchome.com.tw/prod/DAAL0P-A900KPLI7",
-          "title": "到貨通知我\n預購\n美國牙醫博士品牌\nTheraBreath 凱斯博士 溫和薄荷漱口水1公升*2入(美式賣場/美國牙醫博士品牌)\n(4)\n$1,099\n$1,999\nP幣"
+          "title": "到貨通知我\n預購\n美國牙醫博士品牌\nTheraBreath 凱斯博士 溫和薄荷漱口水1公升*2入(美式賣場/美國牙醫博士品牌)\n(4)\n$1,099\n$1,999"
+        },
+        {
+          "url": "https://24h.pchome.com.tw/prod/DAAL0P-A900KPLIB",
+          "title": "到貨通知我\n預購\n美國牙醫博士品牌\nTheraBreath 凱斯博士 溫和薄荷漱口水1公升*1入(美式賣場/美國牙醫博士品牌)\n(4)\n$599\n$799"
         },
         {
           "url": "https://24h.pchome.com.tw/prod/DAAL0P-A900KKVWO",
-          "title": "到貨通知我\nTheraBreath 凱斯博士任選 無酒精漱口水 473ml(溫和薄荷/冰涼薄荷/雨林薄荷)\n$428\n$690\nP幣"
+          "title": "到貨通知我\nTheraBreath 凱斯博士任選 無酒精漱口水 473ml(溫和薄荷/冰涼薄荷/雨林薄荷)\n$428\n$690"
         }
       ],
       "Costco": [
@@ -8726,6 +8750,10 @@
           "title": "李施德霖 除菌漱口水綠茶 100毫升 X 24入"
         },
         {
+          "url": "https://www.costco.com.tw/Health-Beauty/Personal-Care/Oral-Care/Kirkland-Signature-Mouth-Rinse-15-L-X-3-Pack/p/599899",
+          "title": "科克蘭 漱口水 1.5公升 X 3入"
+        },
+        {
           "url": "https://www.costco.com.tw/Health-Beauty/Personal-Care/Oral-Care/Listerine-Total-Care-Zero-Mouthwash-100-ml-X-48-Pack/p/241516",
           "title": "李施德霖 全效護理無酒精漱口水 100毫升 X 48入"
         },
@@ -8748,10 +8776,6 @@
         {
           "url": "https://www.costco.com.tw/Televisions-Appliances/Kitchen-Appliances/Water-Heaters/AO-Smith-100-L-Electric-Water-Heater/p/132079-B",
           "title": "A.O.史密斯 100公升高階電熱水器"
-        },
-        {
-          "url": "https://www.costco.com.tw/Televisions-Appliances/Kitchen-Appliances/Water-Heaters/AO-Smith-80-L-Electric-Water-Heater/p/132078-B",
-          "title": "A.O.史密斯 80公升高階電熱水器"
         }
       ]
     },
@@ -8762,12 +8786,12 @@
     "search_attempts": {
       "PChome": {
         "query": "凱斯博士漱口水 1L",
-        "time": "2026-12-17T03:40:46.803053+00:00",
+        "time": "2026-12-18T03:45:53.024673+00:00",
         "version": "1.13"
       },
       "Costco": {
         "query": "凱斯博士漱口水 1L",
-        "time": "2026-12-17T03:40:46.803053+00:00",
+        "time": "2026-12-18T03:45:53.024673+00:00",
         "version": "1.13"
       }
     },
