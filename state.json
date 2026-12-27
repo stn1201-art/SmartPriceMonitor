@@ -2288,10 +2288,14 @@
       {
         "time": "2026-12-27T07:52:53.043432+00:00",
         "price": 1085.0
+      },
+      {
+        "time": "2026-12-27T08:43:35.666921+00:00",
+        "price": 1085.0
       }
     ],
     "events": [],
-    "checked": "2026-12-27T07:52:53.043432+00:00",
+    "checked": "2026-12-27T08:43:35.666921+00:00",
     "error": null,
     "retry_request_seen": null
   },
@@ -4576,10 +4580,14 @@
       {
         "time": "2026-12-27T07:52:53.043432+00:00",
         "price": 689.0
+      },
+      {
+        "time": "2026-12-27T08:43:35.666921+00:00",
+        "price": 689.0
       }
     ],
     "events": [],
-    "checked": "2026-12-27T07:52:53.043432+00:00",
+    "checked": "2026-12-27T08:43:35.666921+00:00",
     "error": null,
     "retry_request_seen": null
   },
@@ -5330,7 +5338,7 @@
   "3c73d089-dc3d-42c7-a9e6-7088afe0169c": {
     "history": [],
     "events": [],
-    "checked": "2026-12-27T07:52:53.043432+00:00",
+    "checked": "2026-12-27T08:43:35.666921+00:00",
     "platforms": {
       "酷澎": {
         "history": [],
@@ -7646,6 +7654,10 @@
           {
             "time": "2026-12-27T07:52:53.043432+00:00",
             "price": 1580.0
+          },
+          {
+            "time": "2026-12-27T08:43:35.666921+00:00",
+            "price": 1580.0
           }
         ],
         "suggested": [],
@@ -9809,6 +9821,10 @@
               },
               {
                 "time": "2026-12-27T07:52:53.043432+00:00",
+                "price": 1580.0
+              },
+              {
+                "time": "2026-12-27T08:43:35.666921+00:00",
                 "price": 1580.0
               }
             ],
@@ -12024,6 +12040,10 @@
           {
             "time": "2026-12-27T07:52:53.043432+00:00",
             "price": 1085.0
+          },
+          {
+            "time": "2026-12-27T08:43:35.666921+00:00",
+            "price": 1085.0
           }
         ],
         "suggested": [],
@@ -14233,6 +14253,10 @@
               {
                 "time": "2026-12-27T07:52:53.043432+00:00",
                 "price": 1085.0
+              },
+              {
+                "time": "2026-12-27T08:43:35.666921+00:00",
+                "price": 1085.0
               }
             ],
             "error": null,
@@ -14462,12 +14486,12 @@
       "Costco": {
         "price": 1085.0,
         "url": "https://www.costco.com.tw/c/Kirkland-Signature-3-Ply-Interfold-Bath-Tissue-120-Sheet-X-72-Count/p/189999",
-        "time": "2026-12-27T07:52:53.043432+00:00"
+        "time": "2026-12-27T08:43:35.666921+00:00"
       },
       "PChome": {
         "price": 1580.0,
         "url": "https://24h.pchome.com.tw/prod/DAAG4E-A900GRKVX",
-        "time": "2026-12-27T07:52:53.043432+00:00"
+        "time": "2026-12-27T08:43:35.666921+00:00"
       },
       "momo": {
         "price": 1268.0,
@@ -14541,14 +14565,14 @@
       }
     ],
     "events": [],
-    "checked": "2026-12-27T07:52:53.043432+00:00",
+    "checked": "2026-12-27T08:43:35.666921+00:00",
     "error": "等待本機有效查價（90分鐘內）",
     "retry_request_seen": null
   },
   "76cd4dbd-427a-4f27-8a08-4c6f85e63ba1": {
     "history": [],
     "events": [],
-    "checked": "2026-12-27T07:52:53.043432+00:00",
+    "checked": "2026-12-27T08:43:35.666921+00:00",
     "platforms": {
       "酷澎": {
         "history": [
@@ -14633,7 +14657,7 @@
         },
         {
           "url": "https://24h.pchome.com.tw/prod/DAAL0P-A900KPLI7",
-          "title": "到貨通知我\n預購\n美國牙醫博士品牌\nTheraBreath 凱斯博士 溫和薄荷漱口水1公升*2入(美式賣場/美國牙醫博士品牌)\n(4)\n$1,099\n$1,999\n折價券"
+          "title": "到貨通知我\n預購\n美國牙醫博士品牌\nTheraBreath 凱斯博士 溫和薄荷漱口水1公升*2入(美式賣場/美國牙醫博士品牌)\n(6)\n$1,099\n$1,999\n折價券"
         },
         {
           "url": "https://24h.pchome.com.tw/prod/DAAL0P-A900KPLIB",
@@ -14690,8 +14714,8 @@
           "title": "A.O.史密斯 16公升瓦斯熱水器"
         },
         {
-          "url": "https://www.costco.com.tw/Televisions-Appliances/Kitchen-Appliances/Water-Heaters/AO-Smith-24-L-Gas-Water-Heater/p/132077-B",
-          "title": "A.O.史密斯 24公升瓦斯熱水器"
+          "url": "https://www.costco.com.tw/Televisions-Appliances/Kitchen-Appliances/Water-Heaters/AO-Smith-100-L-Electric-Water-Heater/p/132079-B",
+          "title": "A.O.史密斯 100公升高階電熱水器"
         }
       ]
     },
@@ -14702,12 +14726,12 @@
     "search_attempts": {
       "PChome": {
         "query": "凱斯博士漱口水 1L",
-        "time": "2026-12-26T08:43:28.618955+00:00",
+        "time": "2026-12-27T08:43:35.666921+00:00",
         "version": "1.13"
       },
       "Costco": {
         "query": "凱斯博士漱口水 1L",
-        "time": "2026-12-26T08:43:28.618955+00:00",
+        "time": "2026-12-27T08:43:35.666921+00:00",
         "version": "1.13"
       }
     },
